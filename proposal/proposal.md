@@ -497,6 +497,16 @@ To control for these effects, the team plans to begin each session with a record
 
 Consistent documentation is especially important as the project moves from the initial indoor trial to more extensive testing. If the team collects recordings without documenting the equipment arrangement or testing conditions, it may be difficult to explain why two recordings produced different results. By keeping the session information with the raw measurements, the team can compare experiments more reliably, identify possible sources of error, and separate recordings collected under different conditions. This will also support the creation of labeled datasets for later training and evaluation.[task:#99](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/99)
 
+#### Why these components were chosen
+
+Each major item in the setup was selected for a concrete reason tied to the sensing goals, not for convenience alone. The GL.iNet GL-MT3000 is used as the transmitter because it is a compact, configurable access point: the team can set network name, channel, and bandwidth and keep those settings fixed across sessions. A fixed transmitter reduces one source of session-to-session variation so changes in the recordings are more likely to reflect the test area than router reconfiguration.
+
+The Seeed Studio XIAO ESP32-S3 boards with external antennas are used as receivers because the team can build and version firmware with ESP-IDF and work from Espressif’s CSI-oriented examples. That path is more controllable than relying on commodity USB adapters, which often expose only packet-level information without full per-subcarrier CSI. External antennas on tripods let the team set height and orientation and record those choices with each session.
+
+Two recording MacBooks, each handling two receivers through a USB hub, spread capture load so four streams do not contend for a single host’s USB and disk bandwidth. Local saves on those machines preserve raw data for reanalysis. The Ethernet switch and third MacBook support live graphs without turning the display machine into a single point of failure for storage. The router stays on the wireless side of the experiment; the switch stays on the wired monitoring side, which keeps the sensing link separate from the operator’s monitoring network.
+
+A movable metal reflector was used in the November trial as a surrogate target. It lets the team exercise placement, labeling, and offline plots before dedicated drone flights. 
+
 ### 4.2 How data moves through the system
 
 The Titan Security prototype is a pipeline. A signal enters at one end, is turned into stored and checked measurements in the middle, and leaves as datasets and quality reports that the drone-detection stage can consume. Each stage has a separate responsibility, beginning with the transmission of Wi-Fi signals and ending with the preparation of measurements for later analysis. The purpose of separating these stages is to make the system easier to understand, test, and maintain. It also allows the team to identify where a problem occurs if measurements are missing, incomplete, or inconsistent.
