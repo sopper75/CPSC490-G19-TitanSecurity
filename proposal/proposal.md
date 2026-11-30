@@ -672,25 +672,39 @@ Sprint 4 turns the Sprint 3 results into the project's evaluation. The team plan
 
 ## 5. Project Outcomes
 
-> Describe the outcomes or deliverables, e.g., final project report, user manuals, source code, data or database files, etc.
->
-> Note: the deliverables always include the team GitHub repository, which must already contain prototype v0 (a thin end-to-end proof-of-concept, however small, running when this proposal is submitted). Briefly describe what your v0 demonstrates and how to run it.
-
-〈**One or two paragraphs** explaining the project outcome overall — what will exist when the project is finished, and what it will let someone do. Keep it prose, not a checklist; name the deliverables inside the paragraphs, and say briefly what prototype v0 demonstrates today and how to run it.〉
+When the project is finished, [PROJECT NAME] will [WHAT THE SYSTEM IS] that lets [TARGET USERS] [WHAT IT LETS THEM DO]. The deliverables are [DELIVERABLE 1], [DELIVERABLE 2], [DELIVERABLE 3], and [DELIVERABLE 4], all kept in the team GitHub repository ([REPO URL]) unless stated otherwise. [ONE OR TWO SENTENCES ON WHO RECEIVES WHICH DELIVERABLE AND HOW THEY WILL USE IT.]
+ 
+Prototype v0 is already in the repository. It demonstrates [THE THIN END-TO-END PATH v0 SHOWS]. It does not yet include [WHAT IS MISSING], but [WHAT IT PROVES ABOUT THE DESIGN]. To run it, [STEP 1], [STEP 2], and [STEP 3], then [WHAT TO DO TO SEE IT WORK]. Full instructions are in the repository's `README.md`.
  
 
 ## 6. Project Timeline
 
-> Identifies tasks (project objectives) to be performed, milestones to be met, and the estimated number of hours for each task.
-
-〈**This is the plan for CPSC 491 next semester** — the implementation timeline, not this semester's proposal work. Identify the tasks (your objectives from §2), the milestones, and the estimated hours for each task, in the order they will be built. State the assumptions it rests on (sponsor availability, data access, hardware).〉
-
+[ONE OR TWO SENTENCES INTRODUCING THE PLAN AND HOW THE SEMESTER IS DIVIDED INTO PHASES.]
+ 
+| Phase | Weeks | Focus |
+|---|---|---|
+| [PHASE 1] | [WEEKS] | [FOCUS] |
+| [PHASE 2] | [WEEKS] | [FOCUS] |
+| [PHASE 3] | [WEEKS] | [FOCUS] |
+| [PHASE 4] | [WEEKS] | [FOCUS] |
+ 
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
-| ---------------- | --------- | ----- | ---------- | ------------ |
-| 〈…〉            | 〈…〉     | 〈…〉 | 〈…〉      | 〈…〉        |
-| 〈…〉            | 〈…〉     | 〈…〉 | 〈…〉      | 〈…〉        |
-
-〈Do **not** put this fall's four proposal sprints here — those live on the project board and in `docs/sprint-reviews/`. This section answers "how does the system actually get built next semester?"〉
+|---|---|---|---|---|
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
+| **Total** | | | **[TOTAL HOURS]** | |
+ 
+**Assumptions**
+ 
+- **Sponsor availability:** [ASSUMPTION]
+- **Data access:** [ASSUMPTION]
+- **Hardware / hosting:** [ASSUMPTION]
+- **Team capacity:** [ASSUMPTION]
+- **Scope:** [ASSUMPTION]
  
 
 ## 7. AI Usage
