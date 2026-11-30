@@ -109,25 +109,25 @@ The proposed radar comparison is literature-based rather than a commitment to ob
 ### Goal 4: Maintain clear team organization and documentation [[epic: #55]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/55)
 
 **Objective 4.1: Define and document team roles and leadership designation.**  
-Record each team member's role and the designated team leader in the project README. **[[story:#56]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/56).**
+Record each team member's role and the designated team leader in the project README. **[[story:#56]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/56).**  
 
 **Objective 4.2: Define different approaches considered and choosen approach.**
-Define the approaches considered for achieving the stated goals, listing possible strategies and reasoning that decided between them. **[[story:#67]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/67).**
+Define the approaches considered for achieving the stated goals, listing possible strategies and reasoning that decided between them. **[[story:#67]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/67).**  
 
 **Objective 4.3: Complete Sprint 2 Review.**  
-Complete the Sprint 2 review in `docs/sprint-reviews/sprint-2.md`, recording progress, velocity, carry-overs, and member contributions for Sprint 2. **[[story:#69]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/69).**
+Complete the Sprint 2 review in `docs/sprint-reviews/sprint-2.md`, recording progress, velocity, carry-overs, and member contributions for Sprint 2. **[[story:#69]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/69).**  
 
-**Objective 4.4: Release the end-of-Sprint-2 build to main.**  
-Merge the reviewed Sprint 2 work from develop into main through a release branch and tag it v0.2, so main holds the work submitted for the sprint. **[[story:#73]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/73).**
+**Objective 4.4: Release the end-of-Sprint-2 build to main.**   
+Merge the reviewed Sprint 2 work from develop into main through a release branch and tag it v0.2, so main holds the work submitted for the sprint. **[[story:#73]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/73).**  
 
-**Objective 4.5: Add documentation for project proposal for enviornment**
-Write §4 environment of the Titan Security project proposal, describing the operating and testing environment, three per-epic specification summaries and a design narrative. **[[story:#97]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/97).**
+**Objective 4.5: Add documentation for project proposal for enviornment**  
+Write §4 environment of the Titan Security project proposal, describing the operating and testing environment, three per-epic specification summaries and a design narrative. **[[story:#97]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/97).**  
 
-**Objective 4.6: Fix skeleton structures within proposal.md, replacement with content**
-Revised section 4 content, and fill out §5-§7 with content according to skeleton guidelines. **[[story:#105]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/105).**
+**Objective 4.6: Fix skeleton structures within proposal.md, replacement with content**  
+Revised section 4 content, and fill out §5-§7 with content according to skeleton guidelines. **[[story:#105]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/105).**  
 
-**Objective 4.7: Prepare §0-§4 of proposal with revisions and updates**
-Update sections 0-4 to match new guidelines. Should be able to read when converted into a docx file without the need for the diagrams, with prose explicitly describing. **[[story:#112]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/112).**
+**Objective 4.7: Prepare §0-§4 of proposal with revisions and updates**  
+Update sections 0-4 to match new guidelines. Should be able to read when converted into a docx file without the need for the diagrams, with prose explicitly describing. **[[story:#112]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/112).**  
 
 
 ## 3. Proposed Approaches
