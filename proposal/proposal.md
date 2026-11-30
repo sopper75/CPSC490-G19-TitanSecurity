@@ -122,6 +122,12 @@ Merge the reviewed Sprint 2 work from develop into main through a release branch
 **Objective 4.5: Add documentation for project proposal for enviornment**
 Write §4 environment of the Titan Security project proposal, describing the operating and testing environment, three per-epic specification summaries and a design narrative. **[[story:#97]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/97).**
 
+**Objective 4.6: Fix skeleton structures within proposal.md, replacement with content**
+Revised section 4 content, and fill out §5-§7 with content according to skeleton guidelines. **[[story:#105]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/105).**
+
+**Objective 4.7: Prepare §0-§4 of proposal with revisions and updates**
+Update sections 0-4 to match new guidelines. Should be able to read when converted into a docx file without the need for the diagrams, with prose explicitly describing. **[[story:#112]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/112).**
+
 
 ## 3. Proposed Approaches
 
