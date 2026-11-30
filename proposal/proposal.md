@@ -286,15 +286,15 @@ Sprint 4 turns the Sprint 3 results into the project's evaluation. The team plan
 
 Throughout Fall 2026, AI was utilized by the team. Claude (Anthropic) was used for proposal text and for issue and pull request wording assistance. Claude and ChatGPT were both used for code and scripts.
 
-**Proposal text.** Claude produced first drafts of §〈list sections, e.g. 4.2 and the figure captions〉 and suggested edits to §〈list sections〉. Roughly 〈X% of the proposal's final text began as AI-generated draft text. §〈list sections〉 were written by the team without AI drafting. The team reviewed each AI-drafted passage against the system as built and the repository's specifications, and revised it where it did not match. 〈Describe the revisions you actually made.〉
+**Proposal text.** Claude produced first drafts of §4.2 and suggested edits to §4.1. Roughly 8% of the proposal's final text began as AI-generated draft text. §2, §3, and §8 were written by the team without AI drafting. The team reviewed each AI-drafted passage against the system as built and the repository's specifications, and revised it where it did not match, such as changes in tone, or use of potentially ambiguous language that is difficult for non-technical individuals to follow.
 
-**Issues and pull requests.** Claude drafted the wording of 〈X〉 of the project's issues and pull request descriptions, including acceptance criteria and definitions of done. Team members edited these and are responsible for their accuracy. Commits containing AI-assisted work carry an `Assisted-by:` trailer.
+**Issues and pull requests.** Claude drafted the wording of 13 of the project's issues and pull request descriptions, including acceptance criteria and definitions of done. Team members edited these and are responsible for their accuracy. Commits containing AI-assisted work carry an `Assisted-by:` trailer.
 
-**Code and scripts.** ChatGPT and Claude assisted in debugging the Python scripts that read and parse CSI data from the receivers. ChatGPT was also used for 〈e.g. writing parsing functions, the analysis scripts, firmware questions〉. Claude was also used for 〈e.g. debugging only, or state what else〉. Roughly 〈X%〉 of the prototype code was AI-assisted. 〈Say how you tested it, e.g. compared parsed output against raw serial output, reran the November trial data.〉
+**Code and scripts.** ChatGPT and Claude assisted in debugging the Python scripts that read and parse CSI data from the receivers. ChatGPT was also used for troubleshooting and test casing the programs to ensure they would run smoothly with the test environment conditions. Claude provided a second opinion where ChatGPT may have missed potential bugs. Roughly 10% of the prototype code was AI-assisted. Our main test for this setup would come in November with running the programs within the test environment with the hardware in place.
 
 **Other tools.** 〈Name any other AI tool a team member used, and what for, or state that none were used.〉
 
-**Verification and responsibility.** 〈State how the team checked AI-assisted work, e.g. peer review of every pull request by a member who was not the author, and testing against the November trial recordings.〉 The team remains responsible for the correctness of all content in this proposal and the prototype.
+**Verification and responsibility.** Manually verify output of AI models to ensure functionality is retained even as debugging takes place. For drafting of prose and verbiage, ensure AI follows existing tones, and proofread AI drafts, rewriting into own words. The team remains responsible for the correctness of all content in this proposal and the prototype.
  
 
 ## 8. References
