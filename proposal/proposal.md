@@ -292,7 +292,7 @@ Throughout Fall 2026, AI was utilized by the team. Claude (Anthropic) was used f
 
 **Code and scripts.** ChatGPT and Claude assisted in debugging the Python scripts that read and parse CSI data from the receivers. ChatGPT was also used for troubleshooting and test casing the programs to ensure they would run smoothly with the test environment conditions. Claude provided a second opinion where ChatGPT may have missed potential bugs. Roughly 10% of the prototype code was AI-assisted. Our main test for this setup would come in November with running the programs within the test environment with the hardware in place.
 
-**Other tools.** 〈Name any other AI tool a team member used, and what for, or state that none were used.〉
+**Other tools.** TODO
 
 **Verification and responsibility.** Manually verify output of AI models to ensure functionality is retained even as debugging takes place. For drafting of prose and verbiage, ensure AI follows existing tones, and proofread AI drafts, rewriting into own words. The team remains responsible for the correctness of all content in this proposal and the prototype.
  
