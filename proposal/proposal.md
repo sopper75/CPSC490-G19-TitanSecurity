@@ -571,6 +571,7 @@ The goals and objectives are listed in §2 as epics and user stories. The follow
 Sprint 3 builds the data and modeling foundation. Titan Security plans to finish the recording process so CSI measurements are saved to timestamped files and checked for missing or malformed records (Objective 1.2), then use it to collect labeled datasets for drone activity, empty background, human movement, and interference conditions (Objective 2.1). A classifier that separates drone presence from non-drone conditions will be trained and evaluated on recordings held out from training (Objective 2.2). Position and movement estimates will be implemented and compared against recorded reference positions in a controlled test area (Objective 2.3). The hardware and software setup description, the classifier training and evaluation plan, and an evaluation report for Objective 3.1 are merged. The Drone Detection and Evaluation specification text for §4 carries over from Sprint 2.
 
 Sprint 4 turns the Sprint 3 results into the project's evaluation. The team plans to measure detection accuracy, missed detections, and false detections on held-out recordings, reporting results separately for each tested condition (Objective 3.1). Detection will then be repeated at multiple distances against a success criterion defined beforehand, to find the farthest tested distance that meets it (Objective 3.2). Finally, the prototype's cost, portability, and setup effort will be compared with published information for the selected conventional radar systems, noting unavailable data and differences in testing conditions (Objective 3.3). Performance thresholds, trial counts, and test distances will be fixed before final evaluation, and results will describe only the equipment and conditions actually tested.
+ 
 
 ## 5. Project Outcomes
 
@@ -579,6 +580,7 @@ Sprint 4 turns the Sprint 3 results into the project's evaluation. The team plan
 > Note: the deliverables always include the team GitHub repository, which must already contain prototype v0 (a thin end-to-end proof-of-concept, however small, running when this proposal is submitted). Briefly describe what your v0 demonstrates and how to run it.
 
 〈**One or two paragraphs** explaining the project outcome overall — what will exist when the project is finished, and what it will let someone do. Keep it prose, not a checklist; name the deliverables inside the paragraphs, and say briefly what prototype v0 demonstrates today and how to run it.〉
+ 
 
 ## 6. Project Timeline
 
@@ -592,14 +594,22 @@ Sprint 4 turns the Sprint 3 results into the project's evaluation. The team plan
 | 〈…〉            | 〈…〉     | 〈…〉 | 〈…〉      | 〈…〉        |
 
 〈Do **not** put this fall's four proposal sprints here — those live on the project board and in `docs/sprint-reviews/`. This section answers "how does the system actually get built next semester?"〉
+ 
 
 ## 7. AI Usage
 
-> Per the course AI policy (see the syllabus, Use of AI Tools), disclose the AI tools used in preparing this proposal and the prototype: which tools, for what tasks (e.g., code generation, test writing, debugging, diagramming), and approximately what fraction of each artifact was AI-assisted.
->
-> Reminder: the prose of this proposal must be your own writing. You remain fully responsible for the correctness of all AI-assisted work, including the prototype code.
+Throughout Fall 2026, AI was utilized by the team. Claude (Anthropic) was used for proposal text and for issue and pull request wording assistance. Claude and ChatGPT were both used for code and scripts.
 
-〈Your disclosure. Naming the tool is not disclosure — name what it drafted, what fraction of each artifact was AI-assisted, and how you verified it.〉
+**Proposal text.** Claude produced first drafts of §4.2 and suggested edits to §4.1. Roughly 8% of the proposal's final text began as AI-generated draft text. §2, §3, and §8 were written by the team without AI drafting. The team reviewed each AI-drafted passage against the system as built and the repository's specifications, and revised it where it did not match, such as changes in tone, or use of potentially ambiguous language that is difficult for non-technical individuals to follow.
+
+**Issues and pull requests.** Claude drafted the wording of 13 of the project's issues and pull request descriptions, including acceptance criteria and definitions of done. Team members edited these and are responsible for their accuracy. Commits containing AI-assisted work carry an `Assisted-by:` trailer.
+
+**Code and scripts.** ChatGPT and Claude assisted in debugging the Python scripts that read and parse CSI data from the receivers. ChatGPT was also used for troubleshooting and test casing the programs to ensure they would run smoothly with the test environment conditions. Claude provided a second opinion where ChatGPT may have missed potential bugs. Roughly 10% of the prototype code was AI-assisted. Our main test for this setup would come in November with running the programs within the test environment with the hardware in place.
+
+**Other tools.** TODO
+
+**Verification and responsibility.** Manually verify output of AI models to ensure functionality is retained even as debugging takes place. For drafting of prose and verbiage, ensure AI follows existing tones, and proofread AI drafts, rewriting into own words. The team remains responsible for the correctness of all content in this proposal and the prototype.
+ 
 
 ## 8. References
 
