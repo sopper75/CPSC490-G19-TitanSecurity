@@ -695,32 +695,41 @@ Our prototype v0 is already in the repository. It demonstrates [THE THIN END-TO-
 
 ## 6. Project Timeline
 
-[ONE OR TWO SENTENCES INTRODUCING OUR PLAN AND HOW WE DIVIDE THE SEMESTER INTO PHASES.]
- 
+In CPSC 491 we will build the system in four phases over a 15-week semester. We finish and validate the recording pipeline first, then collect labeled data, then build and tune the classifier and position estimates, and spend the last weeks on evaluation and the final report. Each phase depends on the output of the one before it.
+
 | Phase | Weeks | Focus |
 |---|---|---|
-| [PHASE 1] | [WEEKS] | [FOCUS] |
-| [PHASE 2] | [WEEKS] | [FOCUS] |
-| [PHASE 3] | [WEEKS] | [FOCUS] |
-| [PHASE 4] | [WEEKS] | [FOCUS] |
- 
+| 1. Pipeline | 1-3 | Timestamped recording on all four receivers, clock alignment, automated validation |
+| 2. Data collection | 4-7 | Labeled recordings for drone, empty background, human movement, and interference |
+| 3. Modeling | 8-11 | Feature extraction, classifier, position and movement estimation |
+| 4. Evaluation | 12-15 | Held-out evaluation, range tests, radar comparison, final report |
+
 | Task (objective) | Milestone | Owner | Est. hours | Spring phase |
 |---|---|---|---|---|
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| **Total** | | | **[TOTAL HOURS]** | |
+| Timestamped recording and validation (1.2) | Validator runs on all four receivers and a high quality report is written from it | sopper75 | 40 | 1 |
+| Labeled dataset collection (2.1) | Recordings accounting for all four conditions, split it into training and withheld sets | Badtzi | 80 | 2 |
+| Drone vs. non-drone classifier (2.2) | Trained classifier(s) scored on held-out recordings | 23jdo5 | 70 | 3 |
+| Position and movement estimation (2.3) | Compare estimates with recorded reference positions | dappurs | 60 | 3 |
+| Detection accuracy evaluation (3.1) | Accuracy, missed detections, and/or false detections reported per condition | dappurs | 40 | 4 |
+| Detection range tests (3.2) | Furthest tested distance meets the success criteria | Zachary-Headley | 50 | 4 |
+| Cost and portability comparison (3.3) | Compare prototype measurements with published radar data | 23jdo5 | 25 | 4 |
+| **Total** | | | **365** | |
+
+**Assumptions**
+
+- **Sponsor availability:** RTX-2 is available for feedback at the end of Phases 2 and 4 to ensure we are on the right track.
+- **Data access:** We have access to a drone (or stand-in object to mimic a drone) and a test site where we are permitted to fly it or conduct testing. We may need to obtain flight approval before Phase 2 begins.
+- **Hardware / hosting:** We reuse the November hardware (four ESP32-S3 receivers, the GL-MT3000 router, and three laptops). We do not need all new equipment.
+- **Team capacity:** Each of the five members should contribute approximately 6 hours per week, for roughly 450 hours total. We plan 365 and keep the rest as buffer.
+- **Scope:** The radar comparison is literature based. The results may only describe the equipment and conditions we tested.
  
 **Assumptions**
  
-- **Sponsor availability:** [ASSUMPTION]
-- **Data access:** [ASSUMPTION]
-- **Hardware / hosting:** [ASSUMPTION]
-- **Team capacity:** [ASSUMPTION]
-- **Scope:** [ASSUMPTION]
+- **Sponsor availability:** Our project mentor from RTX is reachable by message online, and is receptive to questions and concerns.
+- **Data access:** Data we create will be directly fed into analysis and evaluation.
+- **Hardware / hosting:** We have accessible hardware when a testing environment session is conducted.
+- **Team capacity:** We have obligations outside of this project, so we cannot full-time commit every week to it. We will spend a reasonable amount of time.
+- **Scope:** Reasonable performance and identifying of a rough "zone" of a flying object's location within a testing space. Be able to segregate that object from background noise such as stray Wi-Fi signals, or individuals in the environment.
  
 
 ## 7. AI Usage
