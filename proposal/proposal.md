@@ -749,7 +749,7 @@ Throughout Fall 2026, we used AI tools. We used Claude (Anthropic) for proposal 
 
 **Code and scripts.** ChatGPT and Claude gave us assistance in the Python scripts that read and parse CSI data from the receivers. We also used ChatGPT to aid in troubleshooting and writing test cases so the programs would run smoothly under our test environment conditions. We used Claude as a second opinion where ChatGPT may have missed potential bugs, but we handled the majority of code-writing, and checked all of the output source code. Roughly 10% of the prototype code was AI-assisted. Our main test of this setup came in November, when we ran the programs in the test environment with the hardware in place.
 
-**Other tools.** 
+**Other tools.** TODO
 
 **Verification and responsibility.** We manually verify the output of AI models so that functionality is retained as debugging takes place. For prose, we make sure the AI follows our existing tone, proofread its drafts, and rewrite them in our own words. We remain responsible for the correctness of all content in this proposal and the prototype.
  
