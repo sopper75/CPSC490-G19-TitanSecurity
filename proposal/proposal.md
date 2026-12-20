@@ -423,25 +423,25 @@ The proposed radar comparison is literature-based rather than a commitment to ob
 ### Goal 4: Maintain clear team organization and documentation [[epic: #55]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/55)
 
 **Objective 4.1: Define and document team roles and leadership designation.**  
-Record each team member's role and the designated team leader in the project README. **[[story:#56]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/56).**  
+Record each team member's role and the designated team leader in the project README. **[[story:#56]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/56).**
 
 **Objective 4.2: Define different approaches considered and choosen approach.**
-Define the approaches considered for achieving the stated goals, listing possible strategies and reasoning that decided between them. **[[story:#67]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/67).**  
+Define the approaches considered for achieving the stated goals, listing possible strategies and reasoning that decided between them. **[[story:#67]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/67).**
 
 **Objective 4.3: Complete Sprint 2 Review.**  
-Complete the Sprint 2 review in `docs/sprint-reviews/sprint-2.md`, recording progress, velocity, carry-overs, and member contributions for Sprint 2. **[[story:#69]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/69).**  
+Complete the Sprint 2 review in `docs/sprint-reviews/sprint-2.md`, recording progress, velocity, carry-overs, and member contributions for Sprint 2. **[[story:#69]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/69).**
 
-**Objective 4.4: Release the end-of-Sprint-2 build to main.**   
-Merge the reviewed Sprint 2 work from develop into main through a release branch and tag it v0.2, so main holds the work submitted for the sprint. **[[story:#73]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/73).**  
+**Objective 4.4: Release the end-of-Sprint-2 build to main.**
+Merge the reviewed Sprint 2 work from develop into main through a release branch and tag it v0.2, so main holds the work submitted for the sprint. **[[story:#73]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/73).**
 
 **Objective 4.5: Add documentation for project proposal for enviornment**  
-Write §4 environment of the Titan Security project proposal, describing the operating and testing environment, three per-epic specification summaries and a design narrative. **[[story:#97]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/97).**  
+Write §4 environment of the Titan Security project proposal, describing the operating and testing environment, three per-epic specification summaries and a design narrative. **[[story:#97]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/97).**
 
 **Objective 4.6: Fix skeleton structures within proposal.md, replacement with content**  
-Revised section 4 content, and fill out §5-§7 with content according to skeleton guidelines. **[[story:#105]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/105).**  
+Revised section 4 content, and fill out §5-§7 with content according to skeleton guidelines. **[[story:#105]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/105).**
 
-**Objective 4.7: Prepare §0-§4 of proposal with revisions and updates**  
-Update sections 0-4 to match new guidelines. Should be able to read when converted into a docx file without the need for the diagrams, with prose explicitly describing. **[[story:#112]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/112).**  
+**Objective 4.7: Prepare §0-§4 of proposal with revisions and updates**
+Update sections 0-4 to match new guidelines. Should be able to read when converted into a docx file without the need for the diagrams, with prose explicitly describing. **[[story:#112]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/112).**
 
 ## 3. Proposed Approaches
 
@@ -505,7 +505,7 @@ The Seeed Studio XIAO ESP32-S3 boards with external antennas are used as receive
 
 Two recording MacBooks, each handling two receivers through a USB hub, spread capture load so four streams do not contend for a single host’s USB and disk bandwidth. Local saves on those machines preserve raw data for reanalysis. The Ethernet switch and third MacBook support live graphs without turning the display machine into a single point of failure for storage. The router stays on the wireless side of the experiment; the switch stays on the wired monitoring side, which keeps the sensing link separate from the operator’s monitoring network.
 
-A movable metal reflector was used in the November trial as a surrogate target. It lets the team exercise placement, labeling, and offline plots before dedicated drone flights. 
+A movable metal reflector was used in the November trial as a surrogate target. It lets the team exercise placement, labeling, and offline plots before dedicated drone flights.
 
 ### 4.2 How data moves through the system
 
@@ -525,7 +525,7 @@ Using four receivers allows the team to collect measurements from multiple posit
 
 The firmware is written in C with ESP-IDF, based on Espressif's ESP-CSI router example. The firmware configures the receiver boards and handles the collection of CSI measurements from incoming Wi-Fi frames. Each board streams its readings over USB to a recording computer. The USB connection provides a direct way to transfer the collected measurements from each receiver to the computer responsible for recording them.
 
-**Recording and tagging.**  The incoming measurements are saved locally on the two recording MacBooks, with each computer handling data from its assigned receivers. Keeping the raw readings allows the team to revisit the collected data and apply different processing or analysis methods as the project develops. This is useful when comparing results, testing new approaches, or investigating unexpected measurements without having to repeat the original trial.
+**Recording and tagging.** The incoming measurements are saved locally on the two recording MacBooks, with each computer handling data from its assigned receivers. Keeping the raw readings allows the team to revisit the collected data and apply different processing or analysis methods as the project develops. This is useful when comparing results, testing new approaches, or investigating unexpected measurements without having to repeat the original trial.
 
 Each recording is intended to include information about the testing condition, session identifier, equipment arrangement, and Wi-Fi channel. These details provide context for the measurements and help the team identify what was happening during each trial. For example, recordings from human movement need to be distinguished from recordings collected during drone activity or wireless interference. The labels and session information will also help organize the data into separate groups for later training and evaluation.
 
@@ -590,7 +590,7 @@ _Supporting issues: [#8](https://github.com/sopper75/CPSC490-G19-TitanSecurity/i
 
 **Figure 5. Data collection sequence.** The order of interactions from transmission to stored recordings.
 
-#### 4.4 Design narrative
+### 4.4 Design narrative
 
 Figure 1 shows the sensing system as a single process, with everything that crosses its boundary drawn as an arrow. It deliberately says nothing about what happens inside the system. The purpose is to settle what goes in and what comes out before any internal detail is added. Every later figure can then be checked against these same inputs and outputs. Reading the figure from left to right, the Wi-Fi transmitter sends signals through the test environment, and the sensing system receives what arrives. The experiment operator and the drone detection pipeline sit on the right, as the two parties that receive the system's outputs. This keeps the scope of the project easy to state at a glance.
 
@@ -622,7 +622,7 @@ Figure 5 follows one recording session in time order, which makes it the figure 
 
 The receivers stream their measurements over USB to the capture computers, which read them with Python and pyserial. The two capture computers each serve two receivers through a USB hub. They save the raw readings locally and forward a summary over the Ethernet switch to the third computer, which displays one live graph per receiver. A traffic filter then removes baseline traffic and frames from devices outside the test. The remaining frames are written as timestamped recordings tagged with the session identifier. When the session ends, the operator asks the validator to check the recording. The validator reads the recording and returns the number of accepted and rejected records to the operator, along with any errors it found.
 
-Only accepted records go forward, which keeps damaged data away from the later analysis. The last two steps send an accepted, labeled recording to the drone detection pipeline. The pipeline returns a drone-presence prediction to the operator. Those steps depend on Epic #3 and are not built yet. The November trial covered the first half of the sequence: configuring the router, transmitting, receiving, recording raw readings, and showing live graphs. Filtering, validation, and detection remain planned. [issue #65] 
+Only accepted records go forward, which keeps damaged data away from the later analysis. The last two steps send an accepted, labeled recording to the drone detection pipeline. The pipeline returns a drone-presence prediction to the operator. Those steps depend on Epic #3 and are not built yet. The November trial covered the first half of the sequence: configuring the router, transmitting, receiving, recording raw readings, and showing live graphs. Filtering, validation, and detection remain planned. [issue #65]
 
 The same narrative also fixes what the system is responsible for and what it is not. Capture, timestamping, local storage, and basic quality checks belong to the sensing path described above. Presence classification, position and movement estimates, and formal range or cost comparisons are downstream work: they consume validated recordings but are not required for a session to be considered successfully recorded. That split keeps Sprint work testable. A recording session can be finished and checked before any classifier exists, and later model results can be traced back to a specific session identifier, equipment arrangement, and condition label.
 
@@ -684,44 +684,229 @@ The goals and objectives are listed in §2 as epics and user stories. The follow
 Sprint 3 builds the data and modeling foundation. Titan Security plans to finish the recording process so CSI measurements are saved to timestamped files and checked for missing or malformed records (Objective 1.2), then use it to collect labeled datasets for drone activity, empty background, human movement, and interference conditions (Objective 2.1). A classifier that separates drone presence from non-drone conditions will be trained and evaluated on recordings held out from training (Objective 2.2). Position and movement estimates will be implemented and compared against recorded reference positions in a controlled test area (Objective 2.3). The hardware and software setup description, the classifier training and evaluation plan, and an evaluation report for Objective 3.1 are merged. The Drone Detection and Evaluation specification text for §4 carries over from Sprint 2.
 
 Sprint 4 turns the Sprint 3 results into the project's evaluation. The team plans to measure detection accuracy, missed detections, and false detections on held-out recordings, reporting results separately for each tested condition (Objective 3.1). Detection will then be repeated at multiple distances against a success criterion defined beforehand, to find the farthest tested distance that meets it (Objective 3.2). Finally, the prototype's cost, portability, and setup effort will be compared with published information for the selected conventional radar systems, noting unavailable data and differences in testing conditions (Objective 3.3). Performance thresholds, trial counts, and test distances will be fixed before final evaluation, and results will describe only the equipment and conditions actually tested.
- 
+
+### 4.8 Prototype Implementation
+
+Our current prototype establishes the foundation for detecting environmental disturbances through Wi-Fi Channel State Information (CSI). Throughout the fall semester, we focused on developing a functional data acquisition, signal processing, communication, and visualization system capable of collecting wireless channel measurements from multiple receivers simultaneously. Through this implementation, we can observe changes in wireless signal characteristics as objects move throughout the testing environment. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Our prototype consists of four active Seeed Studio XIAO ESP32-S3 development boards, external antennas, a dedicated wireless router, an Ethernet switch, two recording computers, and a centralized visualization computer. We developed Python applications to collect, process, transmit, visualize, and analyze CSI measurements. This implementation allows us to conduct repeatable experiments and preserve recorded measurements for additional offline analysis. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.1 Hardware and System Configuration
+
+We configured four active XIAO ESP32-S3 development boards with external antennas positioned throughout the testing environment. Each development board connects wirelessly to our dedicated router and participates in wireless communication as both a transmitter and receiver. Wireless traffic generated by these devices provides the measurements necessary to observe changes in the wireless propagation environment. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+We distribute the four development boards between two recording computers, with each computer responsible for collecting measurements from two connected devices through USB serial communication. Each development board receives a unique identifier that allows us to distinguish measurements originating from different physical locations throughout the testing environment. These identifiers remain associated with their respective development boards throughout data acquisition, visualization, and offline analysis. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Both recording computers connect to a centralized Ethernet switch alongside our visualization computer. We use the Ethernet IP address of the visualization computer as the destination for processed measurements transmitted by the recording computers. Separating the wired communication infrastructure from the wireless sensing environment allows us to transfer processed measurements without introducing additional wireless traffic from our monitoring applications into the sensing network. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+This distributed configuration allows us to observe multiple wireless propagation paths simultaneously. As an object moves throughout the testing environment, its interaction with transmitted wireless signals may affect individual receivers differently depending on its position, direction of movement, surrounding obstacles, and antenna placement. Collecting measurements from multiple receivers provides additional information that we intend to utilize for future object classification and position estimation. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.2 CSI Data Acquisition and Storage
+
+We developed a Python application, `collect.py`, to acquire CSI measurements from the connected development boards. The application communicates with each board through a serial connection configured at 921,600 baud. We utilize Python's `ThreadPoolExecutor` to establish an independent collection thread for each connected development board, allowing multiple serial connections to be monitored concurrently. This approach allows each receiver to collect incoming measurements independently without requiring the application to finish processing another receiver's data before continuing collection. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+The collection application continuously reads incoming serial data and stores the original measurements in individual log files associated with each development board. Each recording session generates a timestamped directory containing the corresponding raw measurement files. Preserving the original measurements allows us to perform additional analysis without repeating the physical experiment and provides the opportunity to evaluate alternative signal-processing techniques using the same dataset. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Incoming CSI measurements follow a comma-separated format containing 25 fields. These fields provide information regarding the received packet and its associated CSI measurements. Our collection application identifies records beginning with `CSI_DATA` and evaluates their structure before performing amplitude calculations. Diagnostic messages and other serial output remain available in the original recording files while being excluded from the live amplitude calculations. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Each accepted CSI payload contains 128 numerical values representing 64 measurement pairs. We apply additional filtering conditions to select eligible high-throughput (HT) packets and exclude records that do not satisfy our expected packet configuration. The collection application also maintains counters for incoming CSI records, eligible HT measurements, and malformed records. These counters provide additional information regarding the quality and consistency of incoming measurements during experimental sessions. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Our repository currently contains `capture.py` and `quality_check.py`, which serve as preliminary scaffolding for the standardized acquisition and validation components. The existing `capture.py` contains a placeholder capture function, while `quality_check.py` performs a basic sample-file existence check. Experimental data acquisition is currently performed through our separate `collect.py` application. Integrating these collection and validation capabilities into the shared repository remains part of our continued development. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.3 Signal Processing and Feature Extraction
+
+After acquiring CSI measurements, we process the numerical values to determine changes in wireless channel amplitude. CSI measurements contain complex-valued information describing the wireless channel across multiple subcarriers. Each complex measurement consists of two components that can be used to calculate its magnitude. Extracting these magnitudes provides a numerical representation of the channel characteristics that we can compare across successive wireless packets. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+We calculate the amplitude of each subcarrier using the following equation.
+
+$$
+A_k = \sqrt{I_k^2 + Q_k^2}
+$$
+
+Where:
+
+- $A_k$ represents the amplitude of subcarrier $k$.
+- $I_k$ represents the in-phase component.
+- $Q_k$ represents the quadrature component.
+
+This calculation converts each pair of numerical components into a single magnitude value. Our live collection application performs this calculation using Python's `math.hypot()` function, while our offline processing application utilizes NumPy's `hypot()` function to perform equivalent calculations across arrays of recorded measurements. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Although each accepted CSI payload contains 64 measurement pairs, our implementation selects 52 subcarrier positions for further analysis. Using zero-based indexing, we select positions 1 through 26 and 38 through 63. Maintaining a consistent selection of subcarriers allows us to compare measurements across successive packets and recording sessions while ensuring that our live and offline processing applications examine the same subcarrier positions. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+We organize eligible measurements into approximately one-second processing windows. Within each window, we calculate the arithmetic mean and sample standard deviation of the amplitude measurements associated with each selected subcarrier. These statistical measurements allow us to evaluate the relative amount of signal variation occurring during the observation period. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+To quantify this variation, we calculate the coefficient of variation for each qualifying subcarrier using the following equation.
+
+$$
+CV_k = \frac{s_k}{\bar{A}_k}
+$$
+
+Where:
+
+- $CV_k$ represents the coefficient of variation for subcarrier $k$.
+- $s_k$ represents the sample standard deviation of the amplitude measurements.
+- $\bar{A}_k$ represents the arithmetic mean of the amplitude measurements.
+
+The coefficient of variation allows us to measure amplitude fluctuations relative to the average amplitude of each subcarrier. This is particularly useful because individual subcarriers may exhibit different baseline amplitude levels even when exposed to the same environmental conditions. Calculating relative variation provides a consistent statistical measurement through which we can examine these fluctuations across different subcarriers. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Our implementation requires a minimum of five eligible CSI samples within a processing window before calculating a variation score. Additionally, we exclude subcarriers with a mean amplitude of one or less to reduce the influence of measurements with small denominators that could produce disproportionately large relative variation values. These conditions serve as preliminary filtering criteria that may be adjusted following additional experimental evaluation. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+After calculating the coefficient of variation for each qualifying subcarrier, we determine the overall variation score using the median of the calculated coefficients.
+
+$$
+V = 100 \times \operatorname{median}(CV_1, CV_2, \ldots, CV_n)
+$$
+
+Where:
+
+- $V$ represents the overall CSI amplitude variation percentage.
+- $CV_1$ through $CV_n$ represent the coefficients of variation of qualifying subcarriers.
+- $n$ represents the number of qualifying subcarriers, with a maximum of 52.
+
+We selected the median as our aggregation method to reduce the influence of individual subcarriers experiencing unusually large fluctuations. An isolated fluctuation could disproportionately affect an arithmetic average, whereas the median provides a measurement that is less sensitive to individual extreme values. This approach allows us to examine variation across the qualifying subcarriers while reducing the influence of isolated disturbances. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+The resulting percentage is rounded to two decimal places and transmitted to our visualization application. If insufficient measurements are available or no subcarriers satisfy the filtering conditions, the application reports an unavailable variation score. This allows us to distinguish insufficient measurements from an observation window containing minimal signal variation. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+The calculated variation score provides a quantitative representation of changes in the wireless channel. Larger variation values indicate greater relative amplitude fluctuations during the observation window. However, an increased variation score alone cannot establish the identity, location, or physical characteristics of the object responsible for the disturbance. Additional feature extraction and classification techniques will be necessary to determine whether these disturbances correspond to drone activity. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.4 Network Communication and Data Transmission
+
+We utilize the User Datagram Protocol (UDP) to transmit processed CSI measurements from our recording computers to the centralized visualization computer. Our implementation communicates through IPv4 using destination port 45125. Each recording computer is configured with the Ethernet IP address of the visualization computer, allowing multiple collection applications to transmit measurements to a common destination through our Ethernet switch. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Approximately once per second, each collection thread generates a JavaScript Object Notation (JSON) message containing the processed measurements associated with its development board. The transmitted message contains the following information. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+| Field   | Description                                                                            |
+| ------- | -------------------------------------------------------------------------------------- |
+| `board` | Unique identifier of the development board originating the measurement.                |
+| `score` | Calculated CSI amplitude variation percentage.                                         |
+| `rate`  | Number of incoming CSI records received per second.                                    |
+| `ht`    | Number of eligible high-throughput CSI samples collected during the processing window. |
+| `bad`   | Number of malformed CSI records encountered during the processing window.              |
+
+Transmitting summarized measurements reduces the amount of network traffic generated by the monitoring system compared with continuously forwarding every raw CSI measurement. The original measurements remain available on the recording computers for subsequent offline analysis. This configuration allows the visualization computer to focus on displaying incoming measurements and recording experimental events while the recording computers handle the collection and initial processing of raw CSI data. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+UDP allows our collection applications to transmit independent measurement updates without establishing persistent connections between the recording and visualization computers. This approach supports the continuous transmission of time-sensitive measurements with minimal communication overhead. Each incoming message contains sufficient identifying information for the visualization application to associate the measurement with its corresponding receiver. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+However, UDP does not guarantee packet delivery, ordering, or retransmission. A missing network update may temporarily interrupt the visualization of a receiver's measurements. To address this limitation, we preserve the original serial measurements locally and implement visual indicators that identify when a receiver's data stream becomes stale. Additional development may include sequence numbers and transmission timestamps to improve our ability to identify missing or delayed measurements. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.5 Real-Time Visualization and Event Recording
+
+We developed a centralized visualization application, `display.py`, using Python's Tkinter graphical user interface framework. The application receives incoming UDP messages from the recording computers and displays the calculated CSI amplitude variation percentages associated with each active development board. This interface allows us to observe measurements originating from multiple receivers simultaneously during experimental sessions. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Our visualization application supports five physical board identifiers and allows the operator to designate one board as offline. This configuration accommodates a hardware issue involving a detached antenna connector on one of our development boards while preserving the original device identifiers associated with our experimental configuration. The application subsequently generates four graphs corresponding to the remaining active receivers. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Each active receiver is represented by an individual color-coded graph displaying approximately 60 seconds of recent CSI variation measurements. All four graphs share a dynamically adjusted vertical scale, allowing us to compare the magnitude of signal disturbances observed by different receivers. The shared scale prevents independently scaled graphs from visually exaggerating differences between receivers experiencing substantially different levels of variation. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+The graphical interface refreshes approximately every 200 milliseconds while receiving measurement updates approximately once per second from each active receiver. The application also displays the incoming CSI record rate associated with each development board, providing additional information regarding the consistency of data acquisition throughout an experiment. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+If a receiver fails to provide an update for more than three seconds, the visualization application identifies its signal feed as stale. When a receiver provides insufficient eligible HT measurements, the application displays a corresponding warning. These indicators assist us in distinguishing communication interruptions and insufficient data from normal environmental measurements. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+In addition to real-time visualization, we implemented an event-recording interface that allows an operator to manually identify changes in experimental conditions. Each event marker receives a timestamp based on the visualization computer's system clock. The following event markers are available within the application. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+| Event Marker       | Experimental Purpose                                                           |
+| ------------------ | ------------------------------------------------------------------------------ |
+| Still              | Establish baseline measurements under stationary conditions.                   |
+| Walker only        | Observe wireless channel disturbances associated with human movement.          |
+| Reflector only     | Observe disturbances associated with movement of the metallic radar reflector. |
+| Walker + reflector | Observe combined disturbances associated with human and reflector movement.    |
+| Movement stopped   | Observe changes in CSI variation following the conclusion of movement.         |
+
+The visualization application stores incoming measurements and manually recorded event markers in a timestamped session directory. Each session contains a `live.csv` file and a `layout.txt` file identifying the active and inactive development boards. The recorded CSV file contains the display receipt timestamp, board identifier, variation percentage, incoming CSI record rate, eligible HT sample count, malformed record count, and experimental event markers. Recording this information allows us to compare observed changes in wireless channel characteristics against documented experimental activities during subsequent analysis. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.6 Experimental Procedures
+
+Beginning with our November 13 experiment, we conducted controlled movement experiments using human participants and a metallic radar reflector. Our objective was to evaluate the ability of the prototype to observe environmental disturbances and determine whether changes in wireless channel measurements could be associated with known movement events. These preliminary experiments allowed us to evaluate our sensing infrastructure before introducing the additional operational requirements associated with testing an actual drone. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+We utilized a metallic radar reflector as a preliminary substitute for a physical drone during our initial experimental procedures. The reflector provided a movable metallic object through which we could investigate changes in wireless signal propagation without requiring continuous drone operation throughout the development and testing process. This allowed us to focus on evaluating the responsiveness of our data acquisition and visualization applications under controlled movement conditions. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+To manipulate the reflector, we utilized a tripod as an extended support, allowing an operator to move the reflector while maintaining physical separation between the reflector and the operator's body. This arrangement was intended to reduce the direct influence of the operator's movement near the reflector. However, because the reflector was manually manipulated, the potential influence of human movement and movement of the tripod itself remains a limitation of this experimental procedure. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+We established stationary conditions to observe baseline wireless channel variation before introducing movement into the testing environment. We then conducted experiments involving human movement, reflector movement, and combined human and reflector movement. During these experiments, we utilized the event-recording functionality of our visualization application to document changes in experimental conditions. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Following movement events, we examined the resulting CSI variation measurements across the active receivers and investigated whether measurements returned toward their previous baseline conditions. Differences between receiver measurements provide information regarding how disturbances affect individual wireless propagation paths. Additional analysis is necessary to determine whether these differences are consistent across repeated experimental sessions and alternative equipment configurations. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+These experimental procedures allow us to evaluate the responsiveness of our sensing infrastructure and investigate potential features for future classification algorithms. Additional experiments involving actual drones will be necessary to determine whether the observed characteristics can reliably distinguish drone activity from other environmental disturbances. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.7 Offline Data Processing and Analysis
+
+In addition to our real-time monitoring applications, we developed two Python scripts, `features.py` and `event_analysis.py`, to perform offline analysis of previously recorded experimental measurements. These scripts allow us to examine recorded measurements independently of the live monitoring environment and provide a foundation for evaluating additional signal-processing techniques. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+The `features.py` script processes raw CSI recording files associated with individual development boards. It identifies CSI records, separates diagnostic messages from measurement data, validates the expected record structure, and identifies malformed measurements. The script examines the number of fields contained within each CSI record and verifies that the associated payload contains the expected number and type of numerical values. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+For each valid CSI record, the script converts the 128 numerical values into 64 measurement pairs and calculates their respective magnitudes using NumPy. It calculates the average amplitude across all 64 measurement pairs and separately processes eligible HT packets using the same 52 selected subcarrier positions utilized by our collection application. Maintaining consistent subcarrier selection allows us to compare measurements derived from our live and offline processing applications. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+The script generates statistical information describing the recording, including the number of valid CSI records, malformed records, diagnostic messages, average CSI amplitude, minimum and maximum packet averages, and the number of eligible HT measurements. These statistics provide an initial method of evaluating recording quality and identifying inconsistencies that may affect subsequent analysis. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+We also extract the device timestamp associated with each eligible HT packet. The timestamp is interpreted as an unsigned 32-bit integer and evaluated for unexpected decreases that may indicate inconsistencies in the recording. Assuming the recorded device timestamps are expressed in microseconds, we calculate the elapsed recording time using the following equation. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+$$
+t_i = \frac{T_i - T_0}{10^6}
+$$
+
+Where:
+
+- $t_i$ represents the elapsed time in seconds.
+- $T_i$ represents the timestamp of the current measurement.
+- $T_0$ represents the timestamp of the first eligible measurement.
+
+This calculation allows us to represent each receiver's measurements relative to the beginning of its recording. Because each development board maintains its own internal clock, these elapsed timestamps represent receiver-local time. Additional synchronization procedures will be necessary for precise temporal alignment across multiple receivers. Converting device timestamps into elapsed time also provides a more practical representation of the recording duration when generating graphical visualizations. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+Using Matplotlib, the script generates individual amplitude graphs for each receiver, allowing us to inspect changes in the average magnitude of the selected CSI subcarriers throughout an experimental recording. These graphs provide a more detailed representation of individual packet measurements than the one-second variation summaries displayed by our live monitoring application. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+The `event_analysis.py` script processes the CSV measurements recorded by the visualization application. It converts the recorded display receipt timestamps into elapsed time relative to the beginning of the monitoring session and organizes variation measurements according to their originating development board. The script additionally filters measurements containing invalid numerical values before generating the resulting visualizations. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+The script generates four vertically aligned graphs sharing a common time axis. Experimental event markers are represented by numbered vertical dashed lines, allowing us to compare signal variation measurements before, during, and after documented movement events. Each numbered marker corresponds to a recorded experimental event and its associated elapsed time. This provides a method of examining the relationship between observed wireless channel disturbances and documented experimental activities. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+The current offline analysis script expects the monitoring dataset to be named `live_events.csv`, while the visualization application generates `live.csv`. The corresponding recording must therefore be renamed or the configured input path adjusted before performing offline event analysis. Standardizing these file naming conventions remains part of the integration work required to simplify the experimental workflow. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101)
+
+Together, these applications allow us to examine both individual CSI packet measurements and aggregated variation scores. This provides a foundation for investigating the relationship between recorded wireless channel disturbances and experimental movement conditions while preserving the original measurements for future feature extraction and classification development. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+#### 4.8.8 Current Prototype Limitations and Future Development
+
+Our current prototype demonstrates the acquisition, processing, transmission, visualization, and offline analysis of CSI measurements across multiple wireless receivers. We have established an experimental infrastructure that allows us to collect wireless channel measurements and investigate changes associated with environmental movement. Our implementation provides the foundational components necessary to support subsequent development of drone detection and classification techniques. [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Several technical limitations remain. Our current signal-processing approach relies primarily on amplitude variation and does not independently distinguish between different sources of environmental disturbances. Human movement, metallic objects, changes in antenna orientation, wireless interference, and surrounding environmental conditions may produce similar variations in CSI measurements. Consequently, additional feature extraction and classification methods will be required to distinguish drone-related disturbances from unrelated environmental activity. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Additionally, our metallic radar reflector serves as a preliminary experimental substitute for a drone. Its physical characteristics and manually controlled movement differ from those of an operating drone. The reflector does not reproduce all characteristics associated with drone movement, including rotating propellers, changes in flight orientation, and independent airborne movement. Consequently, our current experiments cannot establish drone detection accuracy, reliable detection range, classification performance, or localization accuracy. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+Our implementation also requires additional development regarding receiver synchronization, automated recording validation, dataset labeling, and integration of our experimental collection applications into the shared repository. Addressing these limitations will improve the reproducibility of our experimental procedures and provide a more consistent foundation for evaluating future implementations. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
+
+During CPSC 491, we intend to expand upon our existing implementation by collecting labeled datasets under controlled experimental conditions, developing classification algorithms, investigating position and movement estimation, and evaluating detection performance across multiple distances and environmental configurations. We will utilize the existing data acquisition and visualization infrastructure to support these developments while continuing to evaluate the reliability and reproducibility of our experimental measurements. [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125)
 
 ## 5. Project Outcomes
 
 When the project is finished, [PROJECT NAME] will [WHAT THE SYSTEM IS] that lets [TARGET USERS] [WHAT IT LETS THEM DO]. The deliverables are [DELIVERABLE 1], [DELIVERABLE 2], [DELIVERABLE 3], and [DELIVERABLE 4], all kept in the team GitHub repository ([REPO URL]) unless stated otherwise. [ONE OR TWO SENTENCES ON WHO RECEIVES WHICH DELIVERABLE AND HOW THEY WILL USE IT.]
- 
+
 Prototype v0 is already in the repository. It demonstrates [THE THIN END-TO-END PATH v0 SHOWS]. It does not yet include [WHAT IS MISSING], but [WHAT IT PROVES ABOUT THE DESIGN]. To run it, [STEP 1], [STEP 2], and [STEP 3], then [WHAT TO DO TO SEE IT WORK]. Full instructions are in the repository's `README.md`.
- 
 
 ## 6. Project Timeline
 
 [ONE OR TWO SENTENCES INTRODUCING THE PLAN AND HOW THE SEMESTER IS DIVIDED INTO PHASES.]
- 
-| Phase | Weeks | Focus |
-|---|---|---|
+
+| Phase     | Weeks   | Focus   |
+| --------- | ------- | ------- |
 | [PHASE 1] | [WEEKS] | [FOCUS] |
 | [PHASE 2] | [WEEKS] | [FOCUS] |
 | [PHASE 3] | [WEEKS] | [FOCUS] |
 | [PHASE 4] | [WEEKS] | [FOCUS] |
- 
-| Task (objective) | Milestone | Owner | Est. hours | Spring phase |
-|---|---|---|---|---|
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS] | [PHASE] |
-| **Total** | | | **[TOTAL HOURS]** | |
- 
+
+| Task (objective)   | Milestone   | Owner   | Est. hours        | Spring phase |
+| ------------------ | ----------- | ------- | ----------------- | ------------ |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS]           | [PHASE]      |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS]           | [PHASE]      |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS]           | [PHASE]      |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS]           | [PHASE]      |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS]           | [PHASE]      |
+| [TASK / OBJECTIVE] | [MILESTONE] | [OWNER] | [HOURS]           | [PHASE]      |
+| **Total**          |             |         | **[TOTAL HOURS]** |              |
+
 **Assumptions**
- 
+
 - **Sponsor availability:** [ASSUMPTION]
 - **Data access:** [ASSUMPTION]
 - **Hardware / hosting:** [ASSUMPTION]
 - **Team capacity:** [ASSUMPTION]
 - **Scope:** [ASSUMPTION]
- 
 
 ## 7. AI Usage
 
@@ -736,7 +921,6 @@ Throughout Fall 2026, AI was utilized by the team. Claude (Anthropic) was used f
 **Other tools.** TODO
 
 **Verification and responsibility.** Manually verify output of AI models to ensure functionality is retained even as debugging takes place. For drafting of prose and verbiage, ensure AI follows existing tones, and proofread AI drafts, rewriting into own words. The team remains responsible for the correctness of all content in this proposal and the prototype.
- 
 
 ## 8. References
 
