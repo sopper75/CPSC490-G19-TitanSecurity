@@ -1378,9 +1378,25 @@ During CPSC 491, we intend to expand upon our existing implementation by collect
 
 ## 5. Project Outcomes
 
-When the project is finished, Radar over WiFi will [WHAT THE SYSTEM IS] that lets [TARGET USERS] [WHAT IT LETS THEM DO]. Our deliverables are [DELIVERABLE 1], [DELIVERABLE 2], [DELIVERABLE 3], and [DELIVERABLE 4], all kept in our GitHub repository ([REPO URL]) unless stated otherwise. [ONE OR TWO SENTENCES ON WHO RECEIVES WHICH DELIVERABLE AND HOW THEY WILL USE IT.]
- 
-Our prototype v0 is already in the repository. It demonstrates [THE THIN END-TO-END PATH v0 SHOWS]. It does not yet include [WHAT IS MISSING], but [WHAT IT PROVES ABOUT THE DESIGN]. To run it, [STEP 1], [STEP 2], and [STEP 3], then [WHAT TO DO TO SEE IT WORK]. Full instructions are in the repository's `README.md`.
+## 5. Project Outcomes
+
+When the project is finished, Radar over WiFi will be a documented experimental sensing system that uses Channel State Information from accessible Wi-Fi hardware to investigate small-drone detection under controlled conditions. It is not an operational radar product and is not intended for unsupervised field deployment. The primary audience is our team, our sponsor (RTX-2), and the course review committee. The finished work lets that audience inspect how CSI was collected, how sessions were labeled, how detection and range claims were tested, and where the approach succeeds or fails relative to cost, portability, and setup effort.
+
+Our main deliverables are kept in the project GitHub repository (https://github.com/sopper75/CPSC490-G19-TitanSecurity) unless a file is marked otherwise:
+
+1. **Technical documentation** — the project proposal, specifications under `docs/specs/`, and design material under `docs/design/`, including the CSI data-flow diagrams and architecture figures used in Section 4.
+2. **Sensing and analysis prototype** — firmware and Python software under `prototype/` for CSI capture from the four Seeed Studio XIAO ESP32-S3 receivers, timestamped recording, data-quality checks, feature extraction, and offline event analysis.
+3. **Experimental records** — session inventories, condition labels, equipment-arrangement notes, and any evaluation tables needed to reproduce detection, range, and comparison claims.
+4. **Evaluation reports** — written results for detection accuracy, missed detections and false detections on held-out sessions (Objective 3.1), effective range under a predefined criterion (Objective 3.2), and cost, portability, and setup comparison against selected conventional radar systems (Objective 3.3).
+
+The team uses the repository daily to build and review the system. The sponsor and course reviewers use the same materials to judge feasibility, limitations, and whether further development is justified. Nothing in these outcomes assumes that Wi-Fi CSI matches the performance of dedicated radar; the outcome is a measured answer under the conditions we actually test.
+
+Our current prototype (v0) is already in the repository. It demonstrates the thin end-to-end path exercised in the November indoor trial: a fixed GL.iNet GL-MT3000 transmitter, four external-antenna receivers on tripods, USB capture on two recording hosts (two receivers per host), optional live amplitude graphs on a third machine over Ethernet, local timestamped saves, and offline scripts that parse CSI, compute amplitude features, and plot signal variation against documented experiment events (`features.py`, `event_analysis.py`). A movable metal reflector was used as a surrogate target so we could stress placement, labeling, and the measurement path before dedicated drone flights. That path proves that the selected hardware can produce repeatable CSI recordings and that the team can inspect those recordings without inventing a new acquisition stack for every trial.
+
+v0 does not yet include a trained drone-presence classifier evaluated only on held-out sessions, automated completeness of every quality-check case, formal multi-distance drone range campaigns, or production packaging. Those items remain CPSC 491 work under Objectives 1.2, 2.1, 2.2, 2.3, 3.1, and 3.2. What v0 does establish is that the design in Section 4 is implementable on the November equipment, that surrogate and background conditions can be recorded with session metadata, and that later classification and evaluation can consume the same file formats and labels.
+
+To run the current prototype, flash the ESP-IDF firmware to each XIAO receiver, connect the four receivers through the USB hubs to the two recording hosts, configure the GL-MT3000 to the fixed channel and bandwidth used for the session, start the capture process on each recording host, and confirm live graphs if the display host is connected. After the session, run the offline feature and event-analysis scripts on the saved recordings and confirm that session identifiers, condition labels, and timestamps are present. Full setup, firmware, and script commands are maintained in the repository `README.md` and the linked specification and design documents so a teammate can repeat the path without relying on undocumented local settings.
+
  
 
 ## 6. Project Timeline
