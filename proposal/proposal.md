@@ -9,9 +9,7 @@ Authors: Do, Jonathan (23jdo5), Cao, Delvin (sopper75), Headley, Zachary (Zwach)
 Repository: https://github.com/sopper75/CPSC490-G19-TitanSecurity  
 Semester: Fall 2026  
 Original proposal date: October 4, 2026  
-Draft revision date: Nov 29, 2026
-
-**Draft status:** Sections 0–2 combine our supplied project description with revised wording and proposed objectives. Section 4 now includes the planned Wi-Fi CSI data-flow diagrams and associated design-document references. Sections 3 and 5–7, along with the remaining environment and architecture details in Section 4, still require us to complete them. We must review the draft, resolve **TO CONFIRM** fields, add actual issue links, and verify references before submission.
+Final proposal revision date: December 20, 2026
 
 ## 0. Abstract
 
@@ -159,7 +157,7 @@ In these experiments we investigated wireless measurement behavior under several
 
 The reflector served as a mock target for investigating the measurement acquisition and analysis process in place of a real drone. These experiments gave us practical experience with the equipment and initial opportunities to examine wireless-channel behavior under controlled conditions.
 
-We likely will need dedicated drone recordings to investigate our intended detection, localization, and range objectives.
+Dedicated drone recordings will be required to evaluate our intended detection, localization, and range objectives.
 
 In CPSC 491 we will build upon this foundation through further implementation, labeled data collection, classifier development, and experimental evaluation.
 
@@ -318,7 +316,7 @@ This approach connects the literature to concrete experimental responsibilities.
 
 ### 1.2 Problem Statements
 
-Developing Radar over WiFi requires us to investigate three interconnected problems: reproducible wireless measurement acquisition, target discrimination and estimation, and system performance and practicality.
+Developing Radar over WiFi requires us to address four interconnected problems: reproducible wireless measurement acquisition, target discrimination and estimation, system performance and practicality, and project organization and documentation.
 
 These problems establish the foundation for our goals, objectives, implementation approach, and evaluation methodology.
 
@@ -366,6 +364,18 @@ To do this, we need quantitative performance measurements, controlled distance e
 
 **Central problem:** Under what experimental conditions does our Wi-Fi sensing system provide useful performance, and what technical or practical limitations affect its viability?
 
+**P4. Project Organization and Documentation**
+
+Developing an experimental sensing system requires coordination between team members, consistent documentation, and traceability between project requirements and implementation activities.
+
+Without clearly defined responsibilities and documented technical decisions, individual contributions may become difficult to integrate, experimental procedures may be difficult to reproduce, and the relationship between project objectives and completed work may become unclear.
+
+We must maintain documentation that describes our requirements, system architecture, experimental environment, implementation decisions, and development progress. This documentation must remain consistent with the current state of the project and distinguish completed activities from planned work.
+
+We will use version control, GitHub issues, pull requests, sprint reviews, and technical specifications to maintain a record of project development. These practices will support collaboration, contribution tracking, technical review, and the transition from the proposal phase to implementation.
+
+**Central problem:** How can we maintain clear project organization, reproducible technical documentation, and traceability throughout the development and evaluation of Radar over WiFi?
+
 **Relationship Between Problems, Goals, and Objectives**
 
 The identified problems directly inform our goals and objectives. Each problem establishes a research requirement that we must address through implementation activities and measurable evidence.
@@ -375,9 +385,9 @@ The identified problems directly inform our goals and objectives. Each problem e
 | P1. Reproducible Wireless Measurement Acquisition               | Goal 1; Objectives 1.1–1.2      | Documented acquisition procedures, identifiable recordings, repeatable configurations, and data-quality reports                               |
 | P2. Drone Discrimination, Localization, and Movement Estimation | Goal 2; Objectives 2.1–2.3      | Labeled experimental datasets, independent classification results, reference position and movement information, and prediction-error analysis |
 | P3. System Performance and Practicality                         | Goal 3; Objectives 3.1–3.3      | Detection performance measurements, distance-based experiments, equipment inventory, setup assessments, and documented radar comparisons      |
-| P4. Evaluation of Documentation                                 | Goal 4; Objectives 4.1–4.8      | Well formatted documentation, clearly understandable with no ambiguity, and a paper trail of our team's findings throughout the process       |
+| P4. Project Organization and Documentation                                 | Goal 4; Objectives 4.1–4.8      | Well formatted documentation, clearly understandable with no ambiguity, and a paper trail of our team's findings throughout the process       |
 
-The three problems establish a progressive research framework. Reproducible measurements provide the foundation for reliable data interpretation, while successful implementation enables systematic evaluation of system capabilities and limitations.
+The four problems establish a progressive research and development framework.Reproducible measurements provide the foundation for reliable data interpretation, while successful implementation enables systematic evaluation of system capabilities and limitations.
 
 Together, these problem statements define our technical direction for Radar over WiFi and establish the basis for the goals, objectives, system architecture, and experimental methodology presented in the following sections.
 
@@ -421,12 +431,12 @@ We will record the prototype's equipment cost, physical size, weight, and setup 
 
 Our radar comparison is literature-based rather than a commitment to obtain radar equipment. We must confirm this scope. We will specify performance thresholds, trial counts, and test distances before final evaluation. If we use surrogate targets during development, we will identify them separately and will not present them as evidence of actual drone detection.
 
-### Goal 4: Maintain clear team organization and documentation [[epic: #55]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/55)
+### Goal 4: Maintain clear team organization and documentation [[epic:#55]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/55)
 
 **Objective 4.1: Define and document team roles and leadership designation.**  
 We will record each team member's role and the designated team leader in the project README. **[[story:#56]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/56).**
 
-**Objective 4.2: Define different approaches considered and choosen approach.**
+**Objective 4.2: Document alternative approaches and justify the selected approach.**
 We will define the approaches we considered for achieving the stated goals, listing possible strategies and the reasoning that decided between them. **[[story:#67]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/67).**
 
 **Objective 4.3: Complete Sprint 2 Review.**  
@@ -435,25 +445,154 @@ We will complete the Sprint 2 review in `docs/sprint-reviews/sprint-2.md`, recor
 **Objective 4.4: Release the end-of-Sprint-2 build to main.**  
 We will merge the reviewed Sprint 2 work from develop into main through a release branch and tag it v0.2, so main holds the work we submitted for the sprint. **[[story:#73]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/73).**
 
-**Objective 4.5: Add documentation for project proposal for enviornment**  
+**Objective 4.5: Document the proposed system environment and technical design.**
 We will write §4 environment of our proposal, describing the operating and testing environment, three per-epic specification summaries, and a design narrative. **[[story:#97]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/97).**
 
-**Objective 4.6: Fix skeleton structures within proposal.md, replacement with content**  
+**Objective 4.6: Replace proposal skeleton sections with substantive project documentation.**
 We will revise section 4 and fill out §5–§7 with content according to the skeleton guidelines. **[[story:#105]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/105).**
 
-**Objective 4.7: Prepare §0-§4 of proposal with revisions and updates**  
+**Objective 4.7: Revise and update Sections 0–4 of the proposal.**
 We will update sections 0–4 to match the new guidelines. The proposal should read well when converted into a docx file without the diagrams, with prose explicitly describing them. **[[story:#112]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/112).**
 
-**Objective 4.8: Add spacers to allow proper Pandoc conversion, adjust wording for consistent tone throughout Proposal**
+**Objective 4.8: Improve document conversion, formatting, and consistency throughout the proposal.**
 Section 6 will receive an initial first draft, and Section 7 will receive revisions to ensure proper use of AI tools. The proposal should maintain a consistent tone with first person verbiage used to describe the team and their accomplishments. **[[story:#123]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/123).**
 
 ## 3. Proposed Approaches
 
-Our approach consists of mounting Wifi antennas to tripods, connected to a mini microcontroller detecting CSI packets, and sending the packets received to two computers. These two computers jobs are to filter the packets for any traffic that is not needed. The computers will then send the filtered packets to a main processing computer, which then processes the CSI packets to detect for drone movement & detection.
+We considered multiple approaches to implementing Radar over WiFi before selecting the architecture described in Section 4. Our decisions were influenced by hardware compatibility, measurement availability, processing requirements, equipment cost, reproducibility, and the experimental nature of the project.
 
-We considered two alternatives. One was to have only computer filter the CSI packets to be sent for processing. This streamlines the process, and makes the test setup easier to configure. But this creates a single bottleneck, meaning if the packet rate increases, or all the antennas start sending traffic, could slow down the filtering or worse, shut down the pipeline if the computer is overwhelmed. Another was to use standard Wifi adapters to intercept traffic instead of the microcontrollers. These are more familar and more widely available, but usually it's signifcantly harder to capture CSI packets without specailized hardware, making it harder to configure the setup.
+Because our objective is to investigate the feasibility of Wi-Fi-based drone sensing, we selected an architecture that allows us to develop and evaluate individual components independently rather than committing to a complete detection system before establishing a reliable measurement platform.
 
-We chose two filtering computers feeding one processing computer, using the microcontroller modules, because this keeps each stage's workload manageable and gives us direct access to CSI. Exact implementation is described in §4.
+### 3.1 Hardware acquisition alternatives
+
+#### Approach A: Standard USB Wi-Fi adapters
+
+One approach we considered was using standard USB Wi-Fi adapters to receive wireless traffic from the test environment.
+
+USB Wi-Fi adapters are widely available and can be connected directly to conventional computers. Compatible adapters may support monitor mode, allowing us to observe wireless frames without relying exclusively on ordinary network communication.
+
+However, capturing wireless frames does not necessarily provide access to detailed Channel State Information. CSI availability depends on the wireless chipset, firmware, drivers, and software configuration.
+
+The ALFA adapters investigated during our preliminary research provided a possible foundation for packet-level wireless observation, but their existing software configuration did not provide the detailed CSI measurements required by our proposed sensing methodology.
+
+This approach remains potentially useful for monitoring wireless traffic and investigating interference, but packet capture alone does not satisfy our primary CSI acquisition requirements.
+
+#### Approach B: Router-based CSI acquisition
+
+Another approach we considered was obtaining CSI directly through compatible router hardware and modified firmware.
+
+A router-based acquisition platform could potentially combine wireless communication and measurement acquisition within a smaller number of devices. It could also provide greater control over network configuration and measurement collection if the required firmware support were available.
+
+However, this approach introduces additional firmware development and compatibility requirements. Modifying the router's firmware could increase configuration complexity and make troubleshooting more difficult.
+
+Because our project depends on obtaining reproducible measurements within a limited development schedule, we determined that this approach introduced additional uncertainty during the initial proposal phase.
+
+#### Approach C: ESP32-S3-based CSI receivers
+
+Our selected approach uses Seeed Studio XIAO ESP32-S3 boards with external antennas as the primary CSI receivers.
+
+These devices provide a development platform supported by ESP-IDF and Espressif's CSI-oriented examples. This allows us to configure the receiver firmware, examine the measurement format, and modify acquisition behavior as our experimental requirements develop.
+
+The boards are sufficiently compact to support multiple receiver positions around the experimental area. External antennas and tripods allow us to document and reproduce receiver placement, height, and orientation.
+
+Using multiple receivers also allows us to investigate how measurements collected from different positions respond to the same environmental activity.
+
+We selected this approach because it provides direct access to the type of wireless measurements required by our project while supporting a configurable and comparatively accessible experimental platform.
+
+### 3.2 Data acquisition and processing architecture
+
+We considered several approaches to distributing recording, processing, and monitoring responsibilities across the available computers.
+
+#### Approach A: Centralized acquisition and processing
+
+A centralized architecture would connect all receiver devices to a single computer responsible for recording, processing, visualization, and future detection.
+
+This arrangement would simplify equipment configuration and reduce the number of computers required. Recording all measurements on one host could also reduce some of the clock-alignment challenges associated with independent recording computers.
+
+However, the computer would need to manage multiple serial connections, concurrent recording operations, visualization, and potentially computationally intensive analysis.
+
+As the measurement rate or processing workload increases, these responsibilities could compete for available computing resources. A failure of the centralized computer could also interrupt both recording and monitoring.
+
+#### Approach B: Distributed acquisition with centralized monitoring
+
+Our selected architecture distributes acquisition across two recording computers and uses a third computer for centralized monitoring.
+
+Each recording computer receives measurements from two ESP32-S3 boards and preserves the raw readings locally. The recording computers also transmit measurement summaries over a wired Ethernet network to the monitoring computer.
+
+The monitoring computer displays information from all four receivers, allowing the operator to observe the experimental session without directly interrupting the recording processes.
+
+This architecture separates raw data preservation from live visualization. It also distributes the acquisition workload and allows recordings to remain available even if the monitoring application experiences a failure.
+
+The primary disadvantages are the additional equipment requirements, network configuration, and the need to align timestamps across independent recording computers.
+
+We selected this arrangement for the preliminary prototype because it provides a practical separation between acquisition and monitoring while allowing us to investigate measurements from multiple receivers.
+
+### 3.3 Signal interpretation and detection alternatives
+
+Obtaining CSI measurements does not independently establish the presence of a drone. We must also investigate methods for interpreting changes in the wireless channel.
+
+#### Approach A: Threshold-based movement detection
+
+A threshold-based approach would examine numerical characteristics of CSI measurements, such as amplitude variation, and identify intervals in which those characteristics exceed a defined threshold.
+
+This method is relatively straightforward to implement and provides an interpretable baseline for examining environmental activity.
+
+However, changes in CSI amplitude may be caused by human movement, reflector movement, interference, or other environmental changes. A threshold that identifies movement does not necessarily distinguish a drone from other sources of disturbance.
+
+We therefore consider threshold-based analysis useful for preliminary investigation and comparison, but insufficient by itself to establish reliable drone discrimination.
+
+#### Approach B: Feature-based machine learning
+
+A feature-based machine-learning approach would transform recorded CSI measurements into numerical representations describing wireless-channel behavior.
+
+These representations could include amplitude statistics, temporal variation, and other characteristics identified during experimental analysis.
+
+Using labeled recordings, we would train candidate classifiers to distinguish drone presence from non-drone conditions and evaluate their predictions using independent recordings.
+
+This approach provides a method for investigating relationships between multiple measurement characteristics rather than relying on a single threshold.
+
+Its effectiveness depends on the quality, quantity, diversity, and labeling of the collected data. It also introduces additional requirements for feature selection, model evaluation, and prevention of data leakage between training and testing.
+
+We plan to investigate this approach during CPSC 491.
+
+#### Approach C: Multi-receiver spatial estimation
+
+A multi-receiver approach would compare measurements obtained from different positions around the experimental area.
+
+Differences in measurement behavior across receivers may provide information useful for investigating target position and movement.
+
+However, the relationship between CSI variation and physical position is influenced by multipath propagation, receiver placement, environmental conditions, and timestamp consistency.
+
+We therefore treat spatial estimation as a separate experimental objective rather than assuming that multiple receivers automatically provide accurate localization.
+
+This approach will require independently documented reference positions and movement information before we can evaluate its effectiveness.
+
+### 3.4 Comparison of considered approaches
+
+| Approach | Primary advantage | Primary limitation | Project decision |
+|---|---|---|---|
+| Standard USB Wi-Fi adapters | Accessible hardware and packet-monitoring capabilities | Detailed CSI access is not guaranteed | Retain as a possible supporting tool |
+| Router-based CSI acquisition | Potentially consolidated acquisition architecture | Firmware and compatibility uncertainty | Not selected for the initial prototype |
+| ESP32-S3 CSI receivers | Configurable firmware and direct CSI acquisition | Requires embedded development and configuration | Selected |
+| Centralized acquisition | Simpler equipment arrangement and timestamp coordination | Concentrates recording and processing responsibilities | Not selected for the initial prototype |
+| Distributed acquisition | Separates recording and monitoring responsibilities | Additional equipment and synchronization requirements | Selected |
+| Threshold-based analysis | Simple and interpretable preliminary analysis | Cannot independently distinguish drones from other movement | Preliminary baseline |
+| Feature-based machine learning | Supports investigation of target-specific measurement patterns | Requires suitable labeled datasets and independent evaluation | Planned |
+| Multi-receiver spatial estimation | Supports investigation of position and movement | Requires reference measurements and experimental validation | Planned |
+
+### 3.5 Selected approach
+
+Our selected approach combines ESP32-S3-based CSI acquisition, distributed recording, centralized live monitoring, and preliminary offline signal analysis.
+
+During the proposal phase, this arrangement allows us to investigate wireless measurement acquisition and examine changes in CSI under controlled experimental conditions. The preliminary reflector experiments provide opportunities to evaluate the recording and visualization workflow without presenting surrogate-target observations as evidence of actual drone detection.
+
+During CPSC 491, we will build upon this architecture by improving recording validation, collecting labeled experimental datasets, developing classification methods, and investigating position and movement estimation.
+
+The final selection of analytical methods will depend on experimental evidence rather than assumptions about their effectiveness. We will evaluate candidate methods using independent recordings and document both successful results and limitations.
+
+Our selected architecture balances technical feasibility, equipment accessibility, modularity, and reproducibility. It allows us to establish the sensing foundation before developing more advanced detection capabilities.
+
+Section 4 describes the selected architecture, experimental environment, technical specifications, data flow, and preliminary prototype implementation in greater detail.
 
 ## 4. Required Environment, Resources, and Planned Activities
 
@@ -894,6 +1033,7 @@ These activities provided the foundation for subsequent technical decisions and 
 | [[task:#75]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/75) | Document Objective 4.4 |
 | [[task:#108]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/108) | Expand and revise proposal sections 0–1 |
 | [[task:#116]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/116) | Incorporate additional project objectives |
+| [[task:#127]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/127) | Finalize Sections 0–3 and ensure consistency with the technical design |
 
 #### 4.6.2 Technical specifications and system design
 
