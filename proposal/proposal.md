@@ -14,123 +14,124 @@ Draft revision date: Nov 29, 2026
 **Draft status:** Sections 0–2 combine our supplied project description with revised wording and proposed objectives. Section 4 now includes the planned Wi-Fi CSI data-flow diagrams and associated design-document references. Sections 3 and 5–7, along with the remaining environment and architecture details in Section 4, still require us to complete them. We must review the draft, resolve **TO CONFIRM** fields, add actual issue links, and verify references before submission.
 
 ## 0. Abstract
-
+ 
 The detection of small drones presents a technical challenge that extends beyond identifying movement within an environment. A reliable sensing system must distinguish drone activity from human movement, environmental changes, and wireless interference while providing measurable and reproducible results. As an alternative to specialized sensing equipment, we propose Radar over WiFi, an experimental system for investigating the feasibility of using accessible Wi-Fi hardware for small-drone detection, localization, and movement estimation.
-
+ 
 Our system uses Channel State Information (CSI), which describes characteristics of a wireless communication channel between a transmitter and receiver. Physical objects and movement within an environment can influence the propagation of wireless signals, producing measurable variations that may contain information about surrounding activity. By collecting and analyzing these measurements, we seek to determine whether distinguishable patterns associated with drone activity can be identified.
-
+ 
 Our architecture integrates wireless measurement acquisition, data recording, validation, feature extraction, classification, and performance evaluation. We will use multiple compatible Wi-Fi receivers to collect CSI measurements, which we will process and analyze using labeled experimental datasets. We will evaluate the system using independent recordings to assess detection accuracy, false positives, missed detections, effective detection range, and the feasibility of position and movement estimation.
-
+ 
 During CPSC 490, we establish the research, design, and preliminary experimental foundation for implementation in CPSC 491. The preliminary indoor experiments we conducted in November used four receivers and a movable metal reflector to investigate wireless measurement behavior under controlled conditions. These experiments give us an initial foundation for developing the acquisition and analysis pipeline before we conduct dedicated drone trials.
-
+ 
 The expected outcome is a reproducible experimental prototype and a quantitative assessment of its sensing capabilities and limitations. We will additionally examine equipment cost, portability, and setup complexity relative to selected conventional radar systems. Through this investigation, we aim to establish whether accessible Wi-Fi infrastructure represents a technically viable and practically useful approach to small-drone sensing under defined experimental conditions.
 
+ 
 ## 1. Introduction
-
+ 
 Small-drone detection is a sensing problem that requires the identification and interpretation of physical activity within a monitored environment. A detection system must determine whether an observed change corresponds to an actual target rather than unrelated movement, environmental variation, or interference. Beyond detecting the presence of a drone, more advanced sensing capabilities may provide information about its position and movement.
-
+ 
 Although conventional radar represents an established approach to object detection, the practical suitability of a sensing system depends on more than its detection capabilities. Equipment requirements, deployment complexity, portability, operating conditions, and overall cost are also important considerations when evaluating a system for a particular application.
-
+ 
 We propose Radar over WiFi to investigate whether accessible wireless communication hardware can serve as the foundation of an alternative experimental sensing platform. Rather than assuming that Wi-Fi can replace conventional radar, we examine whether wireless-channel measurements contain sufficient information to support meaningful drone detection and whether such an approach offers practical advantages within a controlled environment.
-
+ 
 Our central research question is:
-
+ 
 **Can Channel State Information obtained from accessible Wi-Fi hardware be used to reliably distinguish small-drone activity from other environmental conditions while supporting a practical and reproducible sensing system?**
-
+ 
 Addressing this question requires an understanding of wireless signal behavior, measurement acquisition, data interpretation, experimental design, and system evaluation.
-
+ 
 **Wireless Communication as a Sensing Mechanism**
-
+ 
 Wi-Fi is primarily designed to facilitate wireless communication between electronic devices. During communication, a transmitter sends electromagnetic signals that propagate through the surrounding environment before reaching a receiver. These signals may travel directly between devices or follow additional propagation paths created by reflections from walls, objects, and other surfaces.
 
 This phenomenon is known as multipath propagation. Because the characteristics of these propagation paths depend on the surrounding environment, changes in the environment can influence the signal received by a wireless device.
-
+ 
 For example, a person walking through a room or an object moving between wireless devices may alter the combination of signals reaching a receiver. Although the primary purpose of these signals is communication, their measurable characteristics may also provide information about physical changes within the environment.
-
+ 
 A useful analogy is the propagation of sound within a room. A listener receives both direct sound and reflections from surrounding surfaces. Moving an object within the room may change the resulting sound observed by the listener. Similarly, changes within a wireless environment can influence the characteristics of received radio signals.
-
+ 
 We investigate whether these variations can be systematically measured and interpreted for drone-related sensing applications.
-
+ 
 **Channel State Information**
-
+ 
 Channel State Information, commonly referred to as CSI, describes characteristics of the wireless communication channel between a transmitter and receiver. Depending on the hardware and measurement platform, CSI can provide information associated with different frequency components and transmitter–receiver antenna combinations.
-
+ 
 These measurements may include magnitude and phase information, allowing researchers to examine wireless-channel behavior at a more detailed level than basic network connectivity or overall signal-strength measurements.
-
+ 
 The Linux 802.11n CSI Tool developed by Halperin and colleagues demonstrates how compatible wireless hardware can expose channel measurements for research and experimental analysis [1].
-
+ 
 However, ordinary Wi-Fi connectivity does not guarantee access to CSI. Measurement availability depends on the hardware, firmware, drivers, and software configuration of the receiving device. Establishing a compatible and reproducible acquisition platform is therefore a fundamental requirement of our system.
-
+ 
 For us, CSI is the primary source of experimental data. We will use multiple receivers to collect wireless-channel measurements that we record, process, and compare across different environmental conditions.
-
+ 
 **Transforming Wireless Measurements into Meaningful Information**
-
+ 
 Although CSI provides information about the wireless channel, it does not directly identify the objects responsible for observed changes. A recording contains numerical measurements rather than explicit descriptions of physical activity.
-
+ 
 Consequently, our system must establish a relationship between observed wireless behavior and independently documented experimental conditions.
-
+ 
 We will first organize recorded measurements into suitable time intervals and extract numerical features describing their behavior. Potential features include summaries of amplitude variation and changes in measurement characteristics over time.
-
+ 
 Feature extraction provides a structured representation of the recorded data, allowing us to compare experimental conditions without examining every individual measurement manually.
-
+ 
 Once we have acquired sufficient labeled recordings, we will investigate classification methods capable of identifying patterns associated with drone presence and non-drone activity.
-
+ 
 Our experimental labels will describe the actual conditions under which measurements were collected. These conditions may include:
-
+ 
 - An empty or stationary environment.
 - Human movement within the test area.
 - Drone activity within the test area.
 - Wireless interference.
 - Other documented environmental changes.
-
+ 
 During development, we will use labeled recordings to investigate whether meaningful differences exist between these conditions. We will then evaluate the classifier using independent recordings excluded from model development.
-
+ 
 Maintaining this separation is essential for determining whether the classifier learns characteristics associated with the intended target rather than characteristics unique to a particular recording session or equipment arrangement.
-
+ 
 **Challenges Associated with Drone Detection**
-
+ 
 The primary technical challenge of Radar over WiFi is target discrimination.
-
+ 
 Wireless measurements may respond to numerous environmental changes, including human movement, object displacement, interference, and changes in equipment configuration. An observed variation in CSI is therefore insufficient, by itself, to establish the presence of a drone.
-
+ 
 Our system must determine whether drone-related measurements exhibit characteristics that can be distinguished from relevant non-drone conditions.
-
+ 
 To investigate this problem, we will incorporate controlled comparisons between target activity, background conditions, human movement, and interference into our experimental methodology. These comparisons will give us a basis for evaluating the reliability of our detection methods and identifying conditions that contribute to incorrect predictions.
-
+ 
 We also distinguish between three related sensing capabilities:
-
+ 
 | Capability          | Research Question                                                        |
 | ------------------- | ------------------------------------------------------------------------ |
 | Detection           | Is a drone present within the monitored environment?                     |
 | Localization        | Where is the drone relative to a defined reference or coordinate system? |
 | Movement estimation | How does the drone's position or movement change over time?              |
-
+ 
 Drone detection is our initial classification task. Localization and movement estimation extend the investigation by examining whether measurements collected from multiple receivers can support additional spatial information.
-
+ 
 Each capability requires an appropriate evaluation methodology. We can compare detection predictions with documented target presence, while localization and movement estimates require suitable reference positions or trajectories.
-
+ 
 We will therefore assess each capability independently rather than assuming that successful drone detection automatically establishes accurate localization.
-
+ 
 **Motivation and Practical Significance**
-
+ 
 Small-drone detection matters when an operator needs to recognize an aircraft approaching an area where its presence could disrupt normal activities. The difficulty includes separating a small target from surrounding activity. A UK government research challenge identifies small size, low operating altitude, and background clutter as obstacles to detecting and identifying small unmanned aircraft. These characteristics motivate investigation of sensing methods that can provide useful evidence under clearly defined conditions. [6]
-
+ 
 Existing approaches use different sources of information. A camera observes appearance, a microphone records sound, and radar examines radio reflections. Another approach monitors radio transmissions associated with the drone. A detector's usefulness depends partly on whether the information it needs is available. We focus on whether a drone's effect on a separate Wi-Fi measurement link can provide useful evidence of its presence.
 
 This research direction has a direct precedent. The study _WiFi CSI Based Energy-Efficient Drone Detection_ investigates CSI variations associated with drone motion and considers interference, sampling rate, and energy consumption together. It establishes that CSI-based drone detection is an existing research area and that acquisition settings are part of the detection problem. [9]
-
+ 
 Our motivation is to investigate this direction using our accessible receiver platform and a documented experimental workflow. This configuration lets us study acquisition, processing, and classification together. Preserving recordings and experimental context lets us investigate how changes in equipment arrangement or processing affect our conclusions.
-
+ 
 We will assess practical value across the complete system. Equipment cost includes the router, receivers, antennas, computers, tripods, and cables. Portability includes what we must transport and arrange, while setup effort includes configuration and checks before recording. These measurements will help us establish whether the configuration is practical for repeated experiments.
-
+ 
 Our contribution is a reproducible implementation and evaluation of the selected arrangement. We will identify which conditions produce useful predictions, which conditions cause errors, and what resources are needed to operate the system. This creates an engineering basis for deciding whether further development is justified, while keeping operational deployment outside the scope of our initial prototype.
-
+ 
 **Overview of the Proposed System**
-
+ 
 We organize Radar over WiFi as an experimental sensing pipeline that connects wireless measurement acquisition with data interpretation and performance evaluation.
-
+ 
 Our workflow consists of the following stages:
-
+ 
 1. **Measurement acquisition:** Compatible Wi-Fi receivers collect CSI measurements generated through wireless communication.
 
 2. **Data recording:** Recording computers preserve raw measurements alongside information identifying the equipment, experimental conditions, and recording sessions.
@@ -142,33 +143,33 @@ Our workflow consists of the following stages:
 5. **Classification and estimation:** We use analytical and machine-learning methods to investigate drone presence, localization, and movement estimation.
 
 6. **Performance evaluation:** We use independent experimental recordings to assess prediction performance, detection errors, effective range, and system limitations.
-
+ 
 This modular structure separates measurement collection from interpretation, allowing us to develop, test, and improve individual components independently.
-
+ 
 It also supports reproducibility by ensuring that we can associate experimental results with documented configurations, recording conditions, and processing procedures.
-
+ 
 **Preliminary Investigation and Project Scope**
-
+ 
 We divide the development of Radar over WiFi between CPSC 490 and CPSC 491.
-
+ 
 In CPSC 490 we focus on research, system design, experimental preparation, and preliminary investigations. These activities establish the technical and methodological foundation required for subsequent prototype development.
-
+ 
 During November, we conducted preliminary indoor experiments using four Seeed Studio XIAO ESP32-S3 receivers, a Wi-Fi router, recording computers, and a movable metal reflector.
-
+ 
 In these experiments we investigated wireless measurement behavior under several conditions, including environmental stillness, human movement, reflector movement, and simultaneous human and reflector movement. We used live monitoring and preliminary offline analysis to examine variations in the recorded measurements.
-
-The reflector served as a surrogate target for investigating the measurement acquisition and analysis process. These experiments gave us practical experience with the equipment and initial opportunities to examine wireless-channel behavior under controlled conditions.
-
-We will need dedicated drone recordings to investigate our intended detection, localization, and range objectives.
-
+ 
+The reflector served as a mock target for investigating the measurement acquisition and analysis process in place of a real drone. These experiments gave us practical experience with the equipment and initial opportunities to examine wireless-channel behavior under controlled conditions.
+ 
+We likely will need dedicated drone recordings to investigate our intended detection, localization, and range objectives.
+ 
 In CPSC 491 we will build upon this foundation through further implementation, labeled data collection, classifier development, and experimental evaluation.
-
+ 
 We initially limit the project to controlled experimental environments. Our conclusions will describe the performance of the selected hardware, software, and sensing configuration under the conditions we evaluated. Operational deployment and performance in untested environments remain outside the established scope of our initial prototype.
-
+ 
 ### 1.1 Related Work
-
+ 
 Our work builds upon existing research in wireless-channel measurement, wireless sensing, machine learning, and CSI-based application development.
-
+ 
 Previous research demonstrates that wireless communication signals can contain information beyond their intended communication purpose. However, obtaining wireless measurements, interpreting environmental activity, and establishing reliable target-specific detection represent separate technical challenges.
 
 The following research and development platforms provide foundations for our system while informing our acquisition methods, analytical approach, and experimental requirements.
