@@ -375,6 +375,7 @@ The identified problems directly inform our goals and objectives. Each problem e
 | P1. Reproducible Wireless Measurement Acquisition               | Goal 1; Objectives 1.1–1.2      | Documented acquisition procedures, identifiable recordings, repeatable configurations, and data-quality reports                               |
 | P2. Drone Discrimination, Localization, and Movement Estimation | Goal 2; Objectives 2.1–2.3      | Labeled experimental datasets, independent classification results, reference position and movement information, and prediction-error analysis |
 | P3. System Performance and Practicality                         | Goal 3; Objectives 3.1–3.3      | Detection performance measurements, distance-based experiments, equipment inventory, setup assessments, and documented radar comparisons      |
+| P4. Evaluation of Documentation                                 | Goal 4; Objectives 4.1–4.8      | Well formatted documentation, clearly understandable with no ambiguity, and a paper trail of our team's findings throughout the process       |
 
 The three problems establish a progressive research framework. Reproducible measurements provide the foundation for reliable data interpretation, while successful implementation enables systematic evaluation of system capabilities and limitations.
 
@@ -442,6 +443,10 @@ We will revise section 4 and fill out §5–§7 with content according to the sk
 
 **Objective 4.7: Prepare §0-§4 of proposal with revisions and updates**  
 We will update sections 0–4 to match the new guidelines. The proposal should read well when converted into a docx file without the diagrams, with prose explicitly describing them. **[[story:#112]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/112).**  
+
+**Objective 4.8: Add spacers to allow proper Pandoc conversion, adjust wording for consistent tone throughout Proposal**
+Section 6 will receive an initial first draft, and Section 7 will receive revisions to ensure proper use of AI tools. The proposal should maintain a consistent tone with first person verbiage used to describe the team and their accomplishments. **[[story:123]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/123).** 
+ 
 
 ## 3. Proposed Approaches
 
@@ -541,79 +546,80 @@ The wired network is separate from the router's wireless link, so monitoring tra
 After we collect measurements, we can examine the recorded data to identify changes in the wireless channel. During the November trial, we used NumPy to calculate signal amplitude variation and Matplotlib to plot those changes over time. These tools gave us an initial way to examine the measurements and compare the behavior of the receivers under different testing conditions.
 
 The amplitude calculations helped us observe how the measurements changed during stillness, walking, reflector movement, and the combined movement condition. The plots provided a visual way to compare the readings and identify periods when the signal changed. This initial analysis was useful for examining the collected measurements, but it was not a completed drone-detection process. Changes in signal amplitude alone do not establish that a drone is present because other objects and environmental conditions can also affect the signal.
-
+ 
 Our later processing work will build on the recorded measurements and prepare them for the drone-detection stage. This may involve organizing recordings by condition, applying our selected processing methods, and preparing separate training and evaluation datasets. Keeping the original readings available will allow us to compare the results of different processing approaches without losing the measurements collected during the original trials.
-
+ 
 **Validation.** After recording, the data is intended to pass through a quality check. The check looks for missing or malformed records and for inconsistent timestamps. These checks are important because incomplete or incorrectly timed measurements could affect later analysis and make it difficult to compare recordings from different receivers. For example, missing records could leave gaps in the measurements, while inconsistent timestamps could make it difficult to determine whether readings from different receivers correspond to the same event.
-
+ 
 The validation process is intended to identify these issues before we use recordings in later stages of the project. Data that passes becomes part of the validated dataset. A quality report describes what was found, including any records that failed a check. These reports provide the operator with information about the condition of the collected data and help identify recordings that may need additional attention.
-
+  
 Separating raw recordings, validated datasets, and reports means we can always trace a problem found late back to the original data. The raw recordings preserve what the receivers originally collected, the validated dataset contains measurements that pass the quality checks, and the report documents the results of the validation process. This separation also prevents recordings with known quality issues from being treated as reliable data without further review.
-
+  
 Validation is especially important before we use the data for training or evaluation. If a dataset contains incomplete recordings, incorrect labels, or timing problems, the results of later analysis may not accurately reflect the system's performance. We therefore intend to keep training recordings and evaluation recordings separate and to use recordings that have passed the appropriate checks. We keep the planned validation workflow described here separate from the validation functionality we have completed.
-
+ 
 **Hand-off to detection.** The validated datasets are intended to be the input for the drone-detection stage. Keeping this hand-off separate ensures that the detection process uses recordings that have been checked and labeled rather than relying directly on unprocessed measurements. The sensing system is responsible for collecting the wireless measurements, recording the associated session information, and preparing the data for later use. The drone-detection stage is responsible for analyzing the prepared measurements and determining whether they are consistent with drone activity or non-drone conditions.
-
+ 
 The detection stage will use the collected data to identify drone activity and distinguish it from other conditions, including empty background, human movement, and wireless interference. This distinction is important because we must evaluate whether the system can identify drone-related changes without incorrectly identifying other sources of movement or signal variation as drones. The labeled recordings will provide the information we need to compare the detection results against the actual conditions recorded during each session.
-
+ 
 We will also evaluate position and movement estimation. This work will examine whether measurements from the receivers can provide useful information about a target's position and movement within the controlled testing area. We will need to compare the estimated results against recorded reference positions and movements to evaluate their accuracy. Detection and position estimation are later stages of the project and should not be confused with the capture and recording functionality established during the initial trial.
-
+ 
 Keeping a clear boundary between sensing and detection allows us to evaluate the data collection process before depending on it for later analysis. If the sensing system does not collect consistent measurements or preserve the necessary session information, the detection stage may not have reliable data to work with. By treating data capture, recording, validation, and detection as separate stages, we can identify limitations in the sensing platform and address them before using the measurements to evaluate drone detection.
-
+ 
 **Current status.** The November indoor trial included the capture, recording, and live display stages. The trial used four Seeed Studio XIAO ESP32-S3 receivers, a GL.iNet GL-MT3000 router, two recording MacBooks, and a third MacBook for monitoring. The receivers collected CSI measurements from the wireless signals, while the recording computers received and saved the incoming readings. The monitoring computer displayed live graphs so we could observe the measurements during testing.
-
+ 
 Those graphs used NumPy to calculate signal amplitude variation and Matplotlib to plot it over time. We used these calculations to examine changes in the measurements under the four initial testing conditions. This gave us an initial way to study how the environment and moving objects affected the wireless channel. However, the results were limited to the equipment, indoor environment, and substitute-target conditions we used during the November trial. They should not be treated as completed evidence of actual drone detection.
-
+ 
 Automated validation and full timestamped recording across all four receivers are planned work under Objectives 1.1 and 1.2, not completed functionality. The later stages involving labeled datasets, drone detection, position estimation, and performance evaluation will build on the capture and recording process as we complete those parts of the system. We will continue to evaluate the sensing approach under additional conditions, including actual drone activity, empty background, human movement, and wireless interference. These later tests will help us establish the capabilities and limitations of the system under the conditions included in our project scope.
-
+ 
 _Supporting issues: [#8](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/8), [#13](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/13), [#45](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/45), [#47](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47), [#65](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65)._
 
+ 
 ### 4.3 Diagrams
-
+ 
 ![Level 0 CSI data flow showing the transmitter, test environment, sensing system, experiment operator, and drone detection pipeline](../docs/design/diagrams/csi-dfd-level0.png)
-
+ 
 **Figure 1. Level 0 Wi-Fi CSI data flow.** The sensing system as a single process, with its external inputs and outputs.
-
+ 
 ![Level 1 CSI data flow showing measurement capture, timestamping, raw storage, validation, and output datasets](../docs/design/diagrams/csi-dfd-level1.png)
-
+ 
 **Figure 2. Level 1 Wi-Fi CSI data flow.** The sensing system split into capture, timestamping, raw storage, and validation.
-
+ 
 ![High-level architecture of the Titan Security system](../docs/design/diagrams/high-level-architecture.png)
-
+ 
 **Figure 3. High-level architecture.** The transmitter, receivers, recording computers, and downstream detection and evaluation components.
-
+ 
 ![System context diagram showing the system boundary and external components](../docs/design/diagrams/system-context.png)
-
+ 
 **Figure 4. System context.** The system boundary, with the transmitter, receivers, recording computers, and operator.
-
+ 
 ![Sequence diagram of the data collection process](../docs/design/diagrams/sequence-diagram.png)
-
+ 
 **Figure 5. Data collection sequence.** The order of interactions from transmission to stored recordings.
-
+ 
 ### 4.4 Design narrative
-
+ 
 Figure 1 shows the sensing system as a single process, with everything that crosses its boundary drawn as an arrow. It deliberately says nothing about what happens inside the system. Our purpose is to settle what goes in and what comes out before we add any internal detail. We can then check every later figure against these same inputs and outputs. Reading the figure from left to right, the Wi-Fi transmitter sends signals through the test environment, and the sensing system receives what arrives. The experiment operator and the drone detection pipeline sit on the right, as the two parties that receive the system's outputs. This keeps the scope of the project easy to state at a glance.
-
+ 
 The signal enters first. The GL.iNet GL-MT3000 router acts as the transmitter at a fixed position, so its placement remains consistent from one session to the next. The signal crosses the test environment, where walls, furniture, people, and other objects reflect it along multiple paths. What reaches the receivers is affected by these reflections and changes in the environment. The sensing system uses Channel State Information (CSI) to measure how the wireless signal behaves as it travels between the transmitter and receivers. CSI provides information about the signal across different frequencies, allowing us to examine changes that may be caused by movement or objects in the environment. The operator also sends capture settings and session information into the system. The session information records the condition being tested and the equipment arrangement. We store both with each recording because we cannot reconstruct them reliably afterward.
-
+ 
 Two things leave the system and go back to the experiment operator. The recording files hold the measurements with their timestamps and session information. The quality reports indicate whether those recordings are usable and list any records that failed a check. A third arrow, drawn dotted, carries validated recordings to the drone detection pipeline, and it is marked planned because that pipeline does not exist yet. In the November trial, the router supplied the signal, the four receivers measured it, and the operator viewed live graphs and kept raw recordings. We did not use the arrow to the detection pipeline in that trial, because classification remains a later stage. We are responsible for capture, recording, and validation, while the router, the room, and the people in it supply signals and disturbances but are not parts of the system. [issue #47]
-
+ 
 Figure 2 opens the single process in Figure 1 into three smaller processes and three data stores, and it reads from top to bottom in the order a measurement is handled. The processes are numbered 1.0, 2.0, and 3.0, and the stores are labeled D1, D2, and D3. Everything starts at the wireless test environment, which supplies the received Wi-Fi signals that enter process 1.0. Those signals are what the router transmitted after the room, the people, and any other object have changed them. Process 1.0 captures the CSI measurements from the signals, using the capture settings that the experiment operator supplies. In the November trial, four Seeed Studio XIAO ESP32-S3 receivers performed this step, each extracting CSI from the frames it received over 2.4 GHz Wi-Fi. Each receiver streamed its readings over USB to a MacBook, which read them with Python and pyserial. The capture settings come from the operator because the same hardware can be configured in different ways, and a recording is only useful if we know the settings. The output of this process is a stream of CSI measurements that passes to process 2.0.
-
+ 
 Process 2.0 adds timestamps and metadata to each CSI measurement. The timestamps come from the recording computer, and the metadata comes from the experiment information that the operator provides. That information includes the session identifier, the condition being tested, the equipment arrangement, and the Wi-Fi channel. We attach both at this stage because we cannot reconstruct them reliably after a session ends. Timestamps need particular care, because two separate computers recorded the receivers in November, so we must align their clocks before we can combine recordings from different receivers. The result is a set of timestamped records, which are written to D1, the raw CSI recordings. We never edit D1 after it is written, which keeps the original data available for any later analysis. This was the idea behind the November trial, where each MacBook saved its raw readings locally so we could analyze the trial again afterward. NumPy then calculated how much the signal amplitude varied, and Matplotlib plotted those variations over time.
-
+ 
 Process 3.0 validates the data quality by reading the recorded measurements from D1. It checks each recording for missing or malformed records and for inconsistent timestamps. The output is split in two. Records that pass go to D2, the validated CSI dataset, as accepted records, and the findings go to D3, the quality reports, as validation results. D3 sends a quality report back to the experiment operator, so the operator can see whether a session produced usable data. A dotted arrow leaves D2 for the future drone detection pipeline, labeled as future classifier input, because no classifier exists yet. Keeping the three stores separate means we can always trace a problem found late back to the original recording. The November trial covered capture and local recording, so we used process 1.0 and part of 2.0. Automated validation, the validated dataset, the quality reports, and full timestamped recording across all four receivers are planned work under Objectives 1.1 and 1.2. [issue #47]
-
+ 
 Figures 3 through 5 together describe how our components interact, following the order in which data moves through the system. As Figure 5 shows, a session begins when the experiment operator configures the router's network, channel, and bandwidth, then starts recording on the capture computers and enters the session's condition and equipment arrangement. The router transmits through the test area, and each ESP32-S3 receiver exchanges traffic with it and extracts CSI from the incoming frames. The drone, people, or objects in the area alter those frames before they arrive.
-
+ 
 Each receiver streams its measurements over USB to a capture computer, which reads them with Python and pyserial. Two capture computers each serve two receivers through a USB hub. They save the raw readings locally, so we can reanalyze every trial, and forward a summary over a wired Ethernet switch to a third computer that displays one live graph per receiver. Sending these summaries over the wired network keeps recording traffic off the wireless channel being measured. A traffic filter then removes baseline traffic and frames from devices outside the test, and the remaining frames are written as timestamped recordings tagged with the session identifier. The validator checks each recording and returns counts of accepted and rejected records to the operator, and accepted recordings enter the validated dataset.
-
+ 
 Figure 3 shows the main parts of the system and groups them by what they do, which gives four groups: the test environment, acquisition, processing, and analysis. Where Figures 1 and 2 follow the data, this figure follows the equipment. A reader can use it to see which piece of hardware or software does which job. The test environment holds the things the system is meant to sense, which are a drone, people, and other objects. We draw these as sources of disturbance and not as parts of the system. The acquisition group holds the equipment that sends and receives the signal. The GL.iNet GL-MT3000 router is the transmitter, and in the November trial it ran on 2.4 GHz.
-
+ 
 Four Seeed Studio XIAO ESP32-S3 boards with external antennas on tripods are the receivers. Each board pings the router and extracts CSI from the frames it receives. Two MacBooks serve as capture computers, and each is connected to two receivers through a USB hub. A third MacBook displays one live graph per receiver, and it receives its summaries over a wired Ethernet switch that joins all three computers. The switch is separate from the router's wireless link, so monitoring traffic never competes with the signal being measured. We use several inexpensive receivers placed around the area rather than one specialized receiver. This gives the system multiple views of the same disturbance while keeping the cost and weight of the kit low.
-
+ 
 The processing group holds the traffic filter, the timestamped recordings, and the validator. The filter removes baseline traffic and frames from devices outside the test, and the remaining frames are written as timestamped recordings tagged with the session identifier. The validator then checks each recording and passes only accepted records on to the validated dataset. The analysis group holds the drone detection pipeline from Epic #3 and the evaluation from Epic #4. We draw both as planned, because the classifier will consume labeled, validated recordings and the evaluation will score its predictions against the recorded conditions. The November trial built and ran the acquisition group and the local saving of raw readings, and our analysis used NumPy and Matplotlib on amplitude variation. We have not built the filter, the validator, and both analysis stages yet, so each group depends on the one before it and we cannot start the planned work until the earlier stages produce trustworthy data. [issue #65]
-
+ 
 Figure 4 draws the system boundary around this sensing pipeline. The operator, the transmitter, and the test environment lie outside it and supply settings, signals, and disturbances. The drone detection pipeline sits downstream as a consumer of validated recordings. Within Figure 3, the acquisition and processing stages exist in their current form: the November trial produced live graphs and offline NumPy analysis of amplitude variation. The analysis stages are planned. The classifier we develop under Epic #3 will consume labeled, validated recordings, and the evaluation work under Epic #4 will score its predictions against the recorded conditions.
 
 Several design decisions shaped this architecture. We use several inexpensive receivers placed around the area rather than one specialized receiver. This gives the system multiple views of the same disturbance while keeping the cost and weight of the kit low. We chose ESP32-S3 boards as receivers because the ALFA adapters' driver does not expose CSI. The alternatives we considered were patched OpenWrt firmware that extracts CSI on the MediaTek-based router, and packet-only sensing through the ALFA adapters in monitor mode. The first adds firmware risk, and the second gives a weaker signal than true CSI. We preserve raw recordings alongside processed versions so that we can apply later changes to filtering or validation to earlier trials without repeating them. [issue #65]
@@ -740,9 +746,9 @@ Throughout Fall 2026, we used AI tools. We used Claude (Anthropic) for proposal 
 
 **Issues and pull requests.** Claude drafted the wording of 13 of our issue and pull request descriptions, including acceptance criteria and definitions of done. We edited these and are responsible for their accuracy. Commits containing AI-assisted work carry an `Assisted-by:` trailer.
 
-**Code and scripts.** ChatGPT and Claude gave us assistance in the Python scripts that read and parse CSI data from the receivers. We also used ChatGPT to troubleshoot and help with writing test cases so the programs would run smoothly under our test environment conditions. We used Claude as a second opinion where ChatGPT may have missed potential bugs, but we handled the majority of code-writing, and checked all of the output source code. Roughly 10% of the prototype code was AI-assisted. Our main test of this setup came in November, when we ran the programs in the test environment with the hardware in place.
+**Code and scripts.** ChatGPT and Claude gave us assistance in the Python scripts that read and parse CSI data from the receivers. We also used ChatGPT to aid in troubleshooting and writing test cases so the programs would run smoothly under our test environment conditions. We used Claude as a second opinion where ChatGPT may have missed potential bugs, but we handled the majority of code-writing, and checked all of the output source code. Roughly 10% of the prototype code was AI-assisted. Our main test of this setup came in November, when we ran the programs in the test environment with the hardware in place.
 
-**Other tools.** TOD
+**Other tools.** 
 
 **Verification and responsibility.** We manually verify the output of AI models so that functionality is retained as debugging takes place. For prose, we make sure the AI follows our existing tone, proofread its drafts, and rewrite them in our own words. We remain responsible for the correctness of all content in this proposal and the prototype.
  
