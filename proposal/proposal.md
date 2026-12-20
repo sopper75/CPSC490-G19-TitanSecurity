@@ -511,6 +511,18 @@ Two recording MacBooks, each handling two receivers through a USB hub, spread ca
 
 We used a movable metal reflector in the November trial as a surrogate target. It lets us exercise placement, labeling, and offline plots before dedicated drone flights.
 
+#### Software selection rationale
+
+We selected ESP-IDF because it provides access to the ESP32-S3 hardware and supports the CSI acquisition functionality required by our sensing architecture. Using Espressif's existing CSI examples reduces the initial firmware development effort while allowing us to modify the acquisition behavior as our experimental requirements develop.
+
+Python was selected for the host-side software because it supports rapid development, serial communication, networking, numerical processing, and visualization across multiple operating systems. This allows us to develop and modify experimental tools without introducing unnecessary platform-specific dependencies.
+
+The pyserial library provides communication between the receiver boards and recording computers. NumPy supports numerical operations on CSI measurements, including amplitude calculations and statistical analysis. Matplotlib provides offline visualization, while Tkinter supports the lightweight live monitoring interface described in Section 4.8.
+
+These tools allow us to separate firmware development, measurement acquisition, numerical analysis, and visualization into individual responsibilities. This modular approach is appropriate for an experimental system whose processing and detection methods may change as additional data becomes available.
+
+Git and GitHub provide version control, contribution tracking, issue management, and collaborative review. Markdown and Pandoc support maintaining the proposal alongside the implementation while producing the required Word document for submission.
+
 ### 4.2 How data moves through the system
 
 Our prototype is a pipeline. A signal enters at one end, is turned into stored and checked measurements in the middle, and leaves as datasets and quality reports that the drone-detection stage can consume. Each stage has a separate responsibility, beginning with the transmission of Wi-Fi signals and ending with the preparation of measurements for later analysis. We separate these stages to make the system easier to understand, test, and maintain. It also allows us to identify where a problem occurs if measurements are missing, incomplete, or inconsistent.
@@ -523,7 +535,7 @@ These changes are not necessarily caused by a drone. People walking, objects mov
 
 The environment is therefore an important part of the sensing process. The measurements do not only contain information related to the target being tested. They can also reflect changes caused by people walking, objects moving, equipment placement, and wireless interference. For example, a person walking through the area may change the signal paths even when no drone is present. Similarly, wireless traffic from another device may affect the channel independently of any physical movement. We must account for these possible sources of change so that later analysis can distinguish drone activity from other conditions.
 
-**Capturing the measurements.** The setup uses four Seeed Studio XIAO ESP32-S3 boards as recievers, each equipped with an external antenna and mounted on a tripod. Each board pings the router and records channel state information (CSI) from the frames it receives. CSI describes how the signal arrived at the receiver across different frequencies, which provides more detailed information than a single signal-strength number. These measurements give us information about changes in the wireless channel that may occur when objects move through the test area.
+**Capturing the measurements.** The setup uses four Seeed Studio XIAO ESP32-S3 boards as receivers, each equipped with an external antenna and mounted on a tripod. Each board pings the router and records channel state information (CSI) from the frames it receives. CSI describes how the signal arrived at the receiver across different frequencies, which provides more detailed information than a single signal-strength number. These measurements give us information about changes in the wireless channel that may occur when objects move through the test area.
 
 Using four receivers allows us to collect measurements from multiple positions around the testing area. Each receiver observes the wireless environment from its own location, so the measurements may vary depending on the receiver's position relative to the transmitter and the target. Comparing readings from multiple receivers may help us understand how a moving object affects the signal at different locations. This multi-receiver arrangement is also important for our later work on position and movement estimation, where measurements from different locations may provide additional information about the target's movement.
 
@@ -570,7 +582,40 @@ Those graphs used NumPy to calculate signal amplitude variation and Matplotlib t
 
 Automated validation and full timestamped recording across all four receivers are planned work under Objectives 1.1 and 1.2, not completed functionality. The later stages involving labeled datasets, drone detection, position estimation, and performance evaluation will build on the capture and recording process as we complete those parts of the system. We will continue to evaluate the sensing approach under additional conditions, including actual drone activity, empty background, human movement, and wireless interference. These later tests will help us establish the capabilities and limitations of the system under the conditions included in our project scope.
 
-_Supporting issues: [#8](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/8), [#13](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/13), [#45](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/45), [#47](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47), [#65](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65)._
+_Supporting issues: [[task:#45]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/45), [[task:#47]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47), [[task:#65]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65)._
+
+#### Proposed data model
+
+The proposed data model organizes experimental information into related entities representing recording sessions, receiver devices, CSI measurements, validation results, and future detection predictions.
+
+Separating these entities allows measurements to remain associated with their original experimental conditions throughout processing, training, and evaluation.
+
+| Entity | Proposed attributes | Purpose |
+|---|---|---|
+| Recording Session | Session ID, start time, end time, condition label, wireless channel, environment description | Identifies an individual experimental session |
+| Receiver | Receiver ID, device type, position, antenna height, antenna orientation | Identifies the source and placement of measurements |
+| CSI Measurement | Measurement ID, session ID, receiver ID, timestamp, CSI values, measurement length | Preserves an individual wireless channel observation |
+| Validation Result | Validation ID, session ID, receiver ID, accepted record count, rejected record count, error descriptions | Documents recording quality |
+| Experimental Event | Event ID, session ID, timestamp, event label | Associates observed activities with recorded measurements |
+| Detection Prediction | Prediction ID, session ID, observation interval, predicted class, confidence score when supported | Stores future classifier outputs |
+| Reference Measurement | Reference ID, session ID, timestamp, target position, activity label | Provides independent information for evaluating predictions and spatial estimates |
+
+A recording session may contain measurements from multiple receivers. Each receiver may contribute multiple measurements to a session, and each measurement must remain associated with its source receiver and session.
+
+Validation results describe the quality of the recorded measurements. Experimental events identify changes in activity during a recording, while reference measurements provide independent information for evaluating future detection and position estimates.
+
+The logical relationships are as follows:
+
+- One recording session contains many CSI measurements.
+- One receiver produces many CSI measurements.
+- One recording session may contain multiple experimental events.
+- One recording session may produce multiple validation results.
+- One recording session may produce multiple detection predictions.
+- One recording session may contain multiple reference measurements.
+
+This model describes the intended organization of experimental data rather than a completed database implementation. During the proposal phase, measurements are primarily preserved in recording files and associated experimental artifacts. During CPSC 491, we will refine the storage formats and metadata structure as the acquisition and detection components develop.
+
+The separation between raw measurements, experimental metadata, validation results, and predictions will support reproducibility and prevent processed results from replacing the original experimental evidence.
 
 ### 4.3 Diagrams
 
@@ -600,13 +645,13 @@ Figure 1 shows the sensing system as a single process, with everything that cros
 
 The signal enters first. The GL.iNet GL-MT3000 router acts as the transmitter at a fixed position, so its placement remains consistent from one session to the next. The signal crosses the test environment, where walls, furniture, people, and other objects reflect it along multiple paths. What reaches the receivers is affected by these reflections and changes in the environment. The sensing system uses Channel State Information (CSI) to measure how the wireless signal behaves as it travels between the transmitter and receivers. CSI provides information about the signal across different frequencies, allowing us to examine changes that may be caused by movement or objects in the environment. The operator also sends capture settings and session information into the system. The session information records the condition being tested and the equipment arrangement. We store both with each recording because we cannot reconstruct them reliably afterward.
 
-Two things leave the system and go back to the experiment operator. The recording files hold the measurements with their timestamps and session information. The quality reports indicate whether those recordings are usable and list any records that failed a check. A third arrow, drawn dotted, carries validated recordings to the drone detection pipeline, and it is marked planned because that pipeline does not exist yet. In the November trial, the router supplied the signal, the four receivers measured it, and the operator viewed live graphs and kept raw recordings. We did not use the arrow to the detection pipeline in that trial, because classification remains a later stage. We are responsible for capture, recording, and validation, while the router, the room, and the people in it supply signals and disturbances but are not parts of the system. [issue #47]
+Two things leave the system and go back to the experiment operator. The recording files hold the measurements with their timestamps and session information. The quality reports indicate whether those recordings are usable and list any records that failed a check. A third arrow, drawn dotted, carries validated recordings to the drone detection pipeline, and it is marked planned because that pipeline does not exist yet. In the November trial, the router supplied the signal, the four receivers measured it, and the operator viewed live graphs and kept raw recordings. We did not use the arrow to the detection pipeline in that trial, because classification remains a later stage. We are responsible for capture, recording, and validation, while the router, the room, and the people in it supply signals and disturbances but are not parts of the system. [[task:#47]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47)
 
 Figure 2 opens the single process in Figure 1 into three smaller processes and three data stores, and it reads from top to bottom in the order a measurement is handled. The processes are numbered 1.0, 2.0, and 3.0, and the stores are labeled D1, D2, and D3. Everything starts at the wireless test environment, which supplies the received Wi-Fi signals that enter process 1.0. Those signals are what the router transmitted after the room, the people, and any other object have changed them. Process 1.0 captures the CSI measurements from the signals, using the capture settings that the experiment operator supplies. In the November trial, four Seeed Studio XIAO ESP32-S3 receivers performed this step, each extracting CSI from the frames it received over 2.4 GHz Wi-Fi. Each receiver streamed its readings over USB to a MacBook, which read them with Python and pyserial. The capture settings come from the operator because the same hardware can be configured in different ways, and a recording is only useful if we know the settings. The output of this process is a stream of CSI measurements that passes to process 2.0.
 
 Process 2.0 adds timestamps and metadata to each CSI measurement. The timestamps come from the recording computer, and the metadata comes from the experiment information that the operator provides. That information includes the session identifier, the condition being tested, the equipment arrangement, and the Wi-Fi channel. We attach both at this stage because we cannot reconstruct them reliably after a session ends. Timestamps need particular care, because two separate computers recorded the receivers in November, so we must align their clocks before we can combine recordings from different receivers. The result is a set of timestamped records, which are written to D1, the raw CSI recordings. We never edit D1 after it is written, which keeps the original data available for any later analysis. This was the idea behind the November trial, where each MacBook saved its raw readings locally so we could analyze the trial again afterward. NumPy then calculated how much the signal amplitude varied, and Matplotlib plotted those variations over time.
 
-Process 3.0 validates the data quality by reading the recorded measurements from D1. It checks each recording for missing or malformed records and for inconsistent timestamps. The output is split in two. Records that pass go to D2, the validated CSI dataset, as accepted records, and the findings go to D3, the quality reports, as validation results. D3 sends a quality report back to the experiment operator, so the operator can see whether a session produced usable data. A dotted arrow leaves D2 for the future drone detection pipeline, labeled as future classifier input, because no classifier exists yet. Keeping the three stores separate means we can always trace a problem found late back to the original recording. The November trial covered capture and local recording, so we used process 1.0 and part of 2.0. Automated validation, the validated dataset, the quality reports, and full timestamped recording across all four receivers are planned work under Objectives 1.1 and 1.2. [issue #47]
+Process 3.0 validates the data quality by reading the recorded measurements from D1. It checks each recording for missing or malformed records and for inconsistent timestamps. The output is split in two. Records that pass go to D2, the validated CSI dataset, as accepted records, and the findings go to D3, the quality reports, as validation results. D3 sends a quality report back to the experiment operator, so the operator can see whether a session produced usable data. A dotted arrow leaves D2 for the future drone detection pipeline, labeled as future classifier input, because no classifier exists yet. Keeping the three stores separate means we can always trace a problem found late back to the original recording. The November trial covered capture and local recording, so we used process 1.0 and part of 2.0. Automated validation, the validated dataset, the quality reports, and full timestamped recording across all four receivers are planned work under Objectives 1.1 and 1.2. [[task:#47]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47)
 
 Figures 3 through 5 together describe how our components interact, following the order in which data moves through the system. As Figure 5 shows, a session begins when the experiment operator configures the router's network, channel, and bandwidth, then starts recording on the capture computers and enters the session's condition and equipment arrangement. The router transmits through the test area, and each ESP32-S3 receiver exchanges traffic with it and extracts CSI from the incoming frames. The drone, people, or objects in the area alter those frames before they arrive.
 
@@ -616,17 +661,17 @@ Figure 3 shows the main parts of the system and groups them by what they do, whi
 
 Four Seeed Studio XIAO ESP32-S3 boards with external antennas on tripods are the receivers. Each board pings the router and extracts CSI from the frames it receives. Two MacBooks serve as capture computers, and each is connected to two receivers through a USB hub. A third MacBook displays one live graph per receiver, and it receives its summaries over a wired Ethernet switch that joins all three computers. The switch is separate from the router's wireless link, so monitoring traffic never competes with the signal being measured. We use several inexpensive receivers placed around the area rather than one specialized receiver. This gives the system multiple views of the same disturbance while keeping the cost and weight of the kit low.
 
-The processing group holds the traffic filter, the timestamped recordings, and the validator. The filter removes baseline traffic and frames from devices outside the test, and the remaining frames are written as timestamped recordings tagged with the session identifier. The validator then checks each recording and passes only accepted records on to the validated dataset. The analysis group holds the drone detection pipeline from Epic #3 and the evaluation from Epic #4. We draw both as planned, because the classifier will consume labeled, validated recordings and the evaluation will score its predictions against the recorded conditions. The November trial built and ran the acquisition group and the local saving of raw readings, and our analysis used NumPy and Matplotlib on amplitude variation. We have not built the filter, the validator, and both analysis stages yet, so each group depends on the one before it and we cannot start the planned work until the earlier stages produce trustworthy data. [issue #65]
+The processing group holds the traffic filter, the timestamped recordings, and the validator. The filter removes baseline traffic and frames from devices outside the test, and the remaining frames are written as timestamped recordings tagged with the session identifier. The validator then checks each recording and passes only accepted records on to the validated dataset. The analysis group holds the drone detection pipeline from Epic #3 and the evaluation from Epic #4. We draw both as planned, because the classifier will consume labeled, validated recordings and the evaluation will score its predictions against the recorded conditions. The November trial built and ran the acquisition group and the local saving of raw readings, and our analysis used NumPy and Matplotlib on amplitude variation. We have not built the filter, the validator, and both analysis stages yet, so each group depends on the one before it and we cannot start the planned work until the earlier stages produce trustworthy data. [[task:#65]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65)
 
 Figure 4 draws the system boundary around this sensing pipeline. The operator, the transmitter, and the test environment lie outside it and supply settings, signals, and disturbances. The drone detection pipeline sits downstream as a consumer of validated recordings. Within Figure 3, the acquisition and processing stages exist in their current form: the November trial produced live graphs and offline NumPy analysis of amplitude variation. The analysis stages are planned. The classifier we develop under Epic #3 will consume labeled, validated recordings, and the evaluation work under Epic #4 will score its predictions against the recorded conditions.
 
-Several design decisions shaped this architecture. We use several inexpensive receivers placed around the area rather than one specialized receiver. This gives the system multiple views of the same disturbance while keeping the cost and weight of the kit low. We chose ESP32-S3 boards as receivers because the ALFA adapters' driver does not expose CSI. The alternatives we considered were patched OpenWrt firmware that extracts CSI on the MediaTek-based router, and packet-only sensing through the ALFA adapters in monitor mode. The first adds firmware risk, and the second gives a weaker signal than true CSI. We preserve raw recordings alongside processed versions so that we can apply later changes to filtering or validation to earlier trials without repeating them. [issue #65]
+Several design decisions shaped this architecture. We use several inexpensive receivers placed around the area rather than one specialized receiver. This gives the system multiple views of the same disturbance while keeping the cost and weight of the kit low. We chose ESP32-S3 boards as receivers because the ALFA adapters' driver does not expose CSI. The alternatives we considered were patched OpenWrt firmware that extracts CSI on the MediaTek-based router, and packet-only sensing through the ALFA adapters in monitor mode. The first adds firmware risk, and the second gives a weaker signal than true CSI. We preserve raw recordings alongside processed versions so that we can apply later changes to filtering or validation to earlier trials without repeating them. [[task:#65]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65)
 
 Figure 5 follows one recording session in time order, which makes it the figure to read first for anyone who has to run a session. The session begins when the experiment operator configures the router's network, channel, and bandwidth, so the signal matches earlier sessions. The operator then starts recording on the capture computers and enters the condition being tested and the equipment arrangement. Entering this information first matters because we store it with every recording and cannot reconstruct it reliably afterward. Once recording starts, the router transmits through the test area. A drone, a person, or an object in the area changes the frames before they arrive, and that change is what the system is meant to detect. Each ESP32-S3 receiver exchanges traffic with the router and extracts CSI from the incoming frames.
 
 The receivers stream their measurements over USB to the capture computers, which read them with Python and pyserial. The two capture computers each serve two receivers through a USB hub. They save the raw readings locally and forward a summary over the Ethernet switch to the third computer, which displays one live graph per receiver. A traffic filter then removes baseline traffic and frames from devices outside the test. The remaining frames are written as timestamped recordings tagged with the session identifier. When the session ends, the operator asks the validator to check the recording. The validator reads the recording and returns the number of accepted and rejected records to the operator, along with any errors it found.
 
-Only accepted records go forward, which keeps damaged data away from the later analysis. The last two steps send an accepted, labeled recording to the drone detection pipeline. The pipeline returns a drone-presence prediction to the operator. Those steps depend on Epic #3 and are not built yet. The November trial covered the first half of the sequence: configuring the router, transmitting, receiving, recording raw readings, and showing live graphs. Filtering, validation, and detection remain planned. [issue #65]
+Only accepted records go forward, which keeps damaged data away from the later analysis. The last two steps send an accepted, labeled recording to the drone detection pipeline. The pipeline returns a drone-presence prediction to the operator. Those steps depend on Epic #3 and are not built yet. The November trial covered the first half of the sequence: configuring the router, transmitting, receiving, recording raw readings, and showing live graphs. Filtering, validation, and detection remain planned. [[task:#65]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65)
 
 The same narrative also fixes what the system is responsible for and what it is not. Capture, timestamping, local storage, and basic quality checks belong to the sensing path described above. Presence classification, position and movement estimates, and formal range or cost comparisons are downstream work: they consume validated recordings but are not required for a session to be considered successfully recorded. That split keeps our sprint work testable. We can finish and check a recording session before any classifier exists, and we can trace later model results back to a specific session identifier, equipment arrangement, and condition label.
 
@@ -636,59 +681,372 @@ The diagrams in §4.3 are meant to be read with this narrative, not instead of i
 
 ### 4.5 Specification and design documents
 
-**Every specification and design document we write must be listed here** with the objective it serves. This section acts as the index of our project's technical detail. CI gate G9 checks for links to these documents.
+We developed three technical specifications to establish the requirements, responsibilities, acceptance criteria, and limitations of our proposed sensing system. These specifications correspond to the three technical goals introduced in Section 2: Wi-Fi CSI sensing, drone detection and estimation, and system evaluation.
 
-| Document                                                             | Kind          | Covers                                                                                                                   | Issues                                                                                                                                                      |
-| -------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Wi-Fi CSI Sensing Specification](../docs/specs/wifi-csi-sensing.md) | specification | Hardware configuration, CSI acquisition, timestamped recording, data quality, and acceptance criteria                    | [task:#45](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/45)                                                                                 |
-| [CSI Data Flow Design](../docs/design/csi-data-flow.md)              | design        | Level 0 and Level 1 CSI data flow; Objectives 1.1–1.2, high level architecture, sequence diagram, system context diagram | [task:#47](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47) and [task:#65](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65) |
-| [Drone Detection Specification](../docs/specs/drone-detection.md)    | specification | Drone detection requirements and acceptance criteria                                                                     | [task:#49](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/49)                                                                                 |
-| [Evaluation Specification](../docs/specs/evaluation.md)              | specification | Detection performance and evaluation requirements                                                                        | [task:#50](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/50)                                                                                 |
+Each specification defines the intended behavior of its respective subsystem and establishes the evidence necessary to determine whether its objectives have been achieved. Together with our design documentation, these specifications provide the technical foundation for continued development during CPSC 491.
 
-| Document                             | Kind          | Covers                               | Issues     |
-| ------------------------------------ | ------------- | ------------------------------------ | ---------- |
-| 〈docs/specs/account-management.md〉 | specification | 〈account management requirements〉  | 〈#n, #n〉 |
-| 〈docs/design/architecture.md〉      | design        | 〈system architecture + data model〉 | 〈#n〉     |
+| Document | Kind | Objectives Covered | Issues |
+|---|---|---|---|
+| [Wi-Fi CSI Sensing Specification](../docs/specs/wifi-csi-sensing.md) | Specification | Objectives 1.1–1.2 | [task:#45](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/45) |
+| [CSI Data Flow Design](../docs/design/csi-data-flow.md) | Design | Objectives 1.1–1.2 and downstream system architecture | [task:#47](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47), [task:#65](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65) |
+| [Drone Detection Specification](../docs/specs/drone-detection.md) | Specification | Objectives 2.1–2.3 | [task:#49](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/49) |
+| [Evaluation Specification](../docs/specs/evaluation.md) | Specification | Objectives 3.1–3.3 | [task:#50](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/50) |
 
-The CSI Data Flow Design documents our proposed sensing subsystem through Level 0 and Level 1 diagrams. It identifies external inputs, measurement capture, timestamping, raw recording storage, validation, and the intended downstream detection pipeline. It also contains a high level architecture diagram showing how all parts of the system is connected, sequence diagram showing the structural view, and context diagram showing the workflow. Its editable Mermaid source and exported images are maintained in `docs/design/`.
+#### 4.5.1 Wi-Fi CSI sensing specification
 
-We merged the Wi-Fi Sensing Specification through [PR #46](https://github.com/sopper75/CPSC490-G19-TitanSecurity/pull/46), the Drone Detection Specification through [PR #59](https://github.com/sopper75/CPSC490-G19-TitanSecurity/pull/59), and the Evaluation Specification through [PR #61](https://github.com/sopper75/CPSC490-G19-TitanSecurity/pull/61). We developed the design document under [issue #47](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47) and [issue #65](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65).
+**Purpose and scope**
 
-**Remaining documentation:** We must add other specifications and design documents to this index as we complete them. We should handle the repository's worked examples, `docs/specs/example-spec.md` and `docs/design/example-design.md`, according to the course repository instructions.
+The Wi-Fi CSI sensing subsystem establishes the measurement acquisition foundation of Radar over WiFi. Its primary responsibility is to collect, preserve, and validate wireless channel measurements that can subsequently be used for drone detection and movement analysis.
+
+We require the subsystem to support repeatable experimental configurations, identifiable recording sessions, timestamped measurements, and documented data formats. The subsystem must also distinguish genuine CSI measurements from ordinary wireless packet metadata and synthetic test data.
+
+Classifier development, position estimation, and final detection performance evaluation remain outside the responsibilities of this subsystem.
+
+**Functional requirements**
+
+The sensing subsystem must identify the transmitter, receivers, wireless channel, and acquisition method associated with each experiment. When compatible hardware receives supported wireless traffic, the acquisition software must preserve the available CSI measurements in their documented format.
+
+Recorded measurements must include timestamps and sufficient information to associate them with an experimental session. The validation process must identify malformed records, missing fields, inconsistent timestamps, and unexpected measurement dimensions. Detected errors must be reported so that unsuitable recordings can be identified before further processing.
+
+| Requirement IDs | Required functionality |
+|---|---|
+| FR-01–FR-04 | Equipment identification, CSI acquisition, measurement preservation, and source-type identification |
+| FR-05–FR-06 | Timestamped recording and structured file storage |
+| FR-07–FR-08 | Data-quality validation and error reporting |
+| FR-09 | Experimental configuration and environmental documentation |
+
+**Non-functional requirements**
+
+We require the sensing subsystem to preserve original recordings when processed data is generated. Repeated validation of an unchanged recording should produce consistent results, and documented procedures should allow another team member to reproduce the acquisition and validation process.
+
+The system must provide readable error messages and avoid exposing authentication credentials or private configuration information through the repository. Recording metadata must provide sufficient traceability to associate measurements with their original experimental conditions.
+
+**Acceptance criteria**
+
+We will consider Objective 1.1 satisfied when we demonstrate genuine CSI acquisition using documented transmitter and receiver configurations, inspect the resulting measurements, and provide instructions that another team member can follow to reproduce the capture procedure.
+
+Objective 1.2 requires timestamped recording files, identifiable session metadata, successful loading of recorded measurements, detection of malformed records and timestamp inconsistencies, and a validation summary describing accepted and rejected measurements.
+
+**Technical risks and open questions**
+
+Hardware compatibility remains an important consideration because ordinary Wi-Fi packet capture does not necessarily provide access to detailed CSI measurements. Environmental interference, receiver placement, recording consistency, and differences between device clocks may also affect the usefulness of collected data.
+
+Our preliminary experiments established an acquisition configuration using four XIAO ESP32-S3 devices. During CPSC 491, we will refine this configuration and investigate acceptable recording-quality thresholds, receiver placement, sampling consistency, and synchronization requirements. We will also evaluate the potential role of the ALFA AWUS036AXM adapters without assuming that their standard packet-capture capabilities provide full CSI.
+
+The complete requirements and acceptance criteria are maintained in the [Wi-Fi CSI Sensing Specification](../docs/specs/wifi-csi-sensing.md). [task:#45](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/45)
+
+#### 4.5.2 Drone detection specification
+
+**Purpose and scope**
+
+The drone detection subsystem investigates whether wireless channel measurements can distinguish drone activity from other environmental conditions. It builds upon the validated recordings produced by the sensing subsystem and extends the system toward classification, position estimation, and movement estimation.
+
+Its scope includes labeled dataset development, feature extraction, classifier training, independent classifier evaluation, and the investigation of spatial estimation methods within a controlled test environment.
+
+Operational surveillance, unrestricted field deployment, and production-level reliability remain outside the scope of our proposed experimental system.
+
+**Functional requirements**
+
+The dataset must contain identifiable recordings describing drone activity, empty background conditions, human movement, and wireless interference. Each recording must preserve its experimental condition, equipment arrangement, session identifier, and measurement source.
+
+We will separate complete recording sessions into training, validation, and final testing groups. Measurements collected by different receivers during the same session must remain in the same group to reduce the risk of information leakage between development and evaluation datasets.
+
+The classifier must produce a prediction indicating drone presence or non-drone activity. Its evaluation must report predictions separately for the relevant experimental conditions.
+
+The spatial estimation component must produce position and movement estimates that can be compared with independently recorded reference information. We will document estimation errors, movement consistency, and conditions under which reliable estimates cannot be produced.
+
+| Requirement IDs | Required functionality |
+|---|---|
+| FR-01–FR-04 | Dataset labeling, recording inventory, session separation, and measurement-source identification |
+| FR-05–FR-06 | Binary drone classification and condition-specific evaluation |
+| FR-07–FR-09 | Position estimation, movement estimation, reference comparison, and failure reporting |
+
+**Non-functional requirements**
+
+Original recordings must remain available after labeling and preprocessing. Experimental conditions, equipment arrangements, model settings, and processing procedures must be documented sufficiently for another team member to reproduce the reported results.
+
+We will distinguish recordings involving actual drones from recordings involving surrogate targets. Although surrogate targets are useful for developing and testing the processing pipeline, their results must not be presented as verified evidence of actual drone detection.
+
+**Acceptance criteria**
+
+Objective 2.1 requires a labeled dataset containing the specified experimental conditions, session identifiers, equipment information, and an inventory describing the amount of data collected. Training and evaluation recordings must remain independent at the session level.
+
+Objective 2.2 requires a trained classifier evaluated using recordings excluded from training and model selection. The evaluation must report correct detections, missed detections, and false detections separately for the tested conditions. Model settings, dataset assignments, and execution instructions must be documented.
+
+Objective 2.3 requires position and movement estimates derived from CSI recordings and compared with independently recorded reference measurements. The evaluation must report estimation errors, movement consistency, unsuccessful cases, and relevant limitations.
+
+**Technical risks and open questions**
+
+A change in CSI does not uniquely identify drone activity. Human movement, environmental changes, and wireless interference may produce similar disturbances. Consequently, we must investigate whether the selected features provide sufficient information to distinguish the intended target.
+
+Additional decisions include the classifier architecture, required dataset size, feature representation, test-area dimensions, reference measurement procedures, and suitable methods for estimating position and movement.
+
+Our current proof of concept provides preliminary signal analysis and visualization. The labeled drone dataset, trained classifier, and spatial estimation components remain planned development activities for CPSC 491.
+
+The complete requirements and acceptance criteria are maintained in the [Drone Detection Specification](../docs/specs/drone-detection.md). [task:#49](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/49)
+
+#### 4.5.3 Evaluation specification
+
+**Purpose and scope**
+
+The evaluation subsystem establishes how we will measure the technical performance and practical characteristics of Radar over WiFi. Its purpose is to determine whether the completed experimental system provides useful drone detection capabilities under documented conditions.
+
+The evaluation covers classification performance, effective detection range, equipment cost, portability, setup effort, and comparison with selected conventional radar systems.
+
+Our comparison with conventional radar is literature-based. We do not assume access to operational radar equipment or claim that the proposed Wi-Fi sensing system provides equivalent capabilities.
+
+**Functional requirements**
+
+We will evaluate the classifier using held-out recording sessions that were excluded from training and model selection. The evaluation must report detection accuracy, missed detections, and false detections, together with definitions of the metrics and the experimental conditions associated with each result.
+
+For effective-range testing, we will define the distance reference, equipment arrangement, tested distances, trial counts, and successful-detection criterion before conducting the final experiments. We will repeat trials at each distance and identify the farthest tested distance that satisfies the predefined criterion.
+
+We will also document equipment cost, physical dimensions, weight, and setup time. These measurements will be compared with available published information for selected conventional radar systems, while identifying unavailable information and differences in system capabilities.
+
+| Requirement IDs | Required functionality |
+|---|---|
+| FR-01–FR-03 | Detection metrics, metric definitions, and condition-specific reporting |
+| FR-04–FR-06 | Controlled distance testing and effective-range determination |
+| FR-07–FR-09 | Equipment assessment and documented radar comparison |
+
+**Non-functional requirements**
+
+We require evaluation results to remain traceable to their original recordings, experimental configurations, model settings, and measurement procedures.
+
+Performance thresholds, trial counts, and test distances must be established before final testing to reduce the possibility of selecting criteria that favor previously observed results.
+
+Published radar information must be appropriately cited, and another team member must be able to reproduce the reported calculations using the documented procedure.
+
+**Acceptance criteria**
+
+Objective 3.1 requires an evaluation report containing correct detections, missed detections, false detections, and correct non-drone predictions. The report must identify the dataset, classifier, evaluation unit, metric definitions, and tested conditions.
+
+Objective 3.2 requires repeated drone-present and drone-absent trials at documented distances. The report must identify the farthest tested distance satisfying the predefined detection criterion, or explicitly state that none of the tested distances satisfied it.
+
+Objective 3.3 requires a documented equipment inventory, cost assessment, physical measurements, setup-time measurements, and comparison with published information for selected radar systems. Missing information and differences in capabilities must be identified rather than estimated without supporting evidence.
+
+**Technical risks and open questions**
+
+Evaluation results may be affected by limited datasets, environmental variability, insufficient trial counts, and differences between controlled experiments and operational environments.
+
+Published information about conventional radar systems may also be incomplete or based on substantially different testing conditions.
+
+Before final evaluation, we must establish detection thresholds, trial counts, test distances, equipment cost boundaries, setup-time measurement procedures, and the conventional radar systems selected for comparison.
+
+The current proposal establishes these evaluation requirements and procedures. Quantitative drone detection results, effective-range measurements, and final radar comparisons will be produced through subsequent experimental work.
+
+The complete requirements and acceptance criteria are maintained in the [Evaluation Specification](../docs/specs/evaluation.md). [task:#50](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/50)
+
+#### 4.5.4 CSI data flow design
+
+Our CSI Data Flow Design describes how measurements move through the proposed sensing architecture, from wireless acquisition to recording, validation, processing, visualization, and subsequent detection.
+
+The Level 0 data flow diagram establishes the boundaries of the sensing subsystem and identifies its external inputs and outputs. The Level 1 diagram expands this representation into individual processing responsibilities, including measurement capture, timestamping, raw recording storage, validation, and downstream analysis.
+
+The design documentation also contains a high-level architecture diagram describing the relationships between hardware and software components, a sequence diagram describing interactions between components, and a system context diagram identifying the relationships between the sensing system and its surrounding environment.
+
+Separating acquisition, recording, processing, and interpretation allows us to develop and evaluate individual components without requiring every downstream capability to be completed simultaneously. This separation also allows us to preserve original recordings and repeat analytical experiments without necessarily repeating physical data collection.
+
+The editable diagram sources and exported images are maintained in `docs/design/`. Additional design explanations and implementation details are provided in the surrounding subsections of Section 4.
+
+The complete design documentation is available in the [CSI Data Flow Design](../docs/design/csi-data-flow.md). [task:#47](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47), [task:#65](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65)
+
+#### 4.5.5 Relationship between specifications and implementation
+
+The three technical specifications establish a progressive development structure. The sensing subsystem produces documented measurements, the detection subsystem interprets those measurements, and the evaluation subsystem determines the effectiveness and limitations of the resulting predictions.
+
+| Subsystem | Primary input | Expected output |
+|---|---|---|
+| Wi-Fi CSI sensing | Wireless transmissions and experimental configuration | Timestamped and validated CSI recordings |
+| Drone detection | Validated and labeled CSI recordings | Classification predictions and spatial estimates |
+| Evaluation | Predictions, reference measurements, and equipment information | Performance metrics, range measurements, and practical comparisons |
+
+This structure allows us to investigate technical feasibility incrementally. Successful measurement acquisition does not automatically establish reliable drone detection, and successful classification does not automatically establish accurate localization or practical superiority over conventional radar.
+
+During CPSC 490, we established the specifications, designed the architecture, and conducted preliminary experiments to investigate the sensing and analysis pipeline. During CPSC 491, we will use these specifications to guide implementation, testing, and evaluation.
+
+The documentation requirements completed during the proposal phase establish what the system is intended to achieve without presenting planned functionality as completed experimental results.
 
 ### 4.6 Planned activities: the work items
 
-The goals and objectives are listed in §2 as epics and user stories. The following table links our supporting work items.
+The goals and objectives established in Section 2 are divided into individual work items that support the research, design, documentation, prototyping, and evaluation of Radar over WiFi. These work items are tracked through GitHub issues and associated pull requests.
 
-| Issue                                                                          | Type         | Activity                                                                                                                                 | Parent        | Owner           | Sprint   |
-| ------------------------------------------------------------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------- | --------------- | -------- |
-| [[task:#11]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/11)  | task         | Update proposal sections 0–2                                                                                                             | Standalone    | 23jdo5          | Sprint 1 |
-| [[task:#20]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/20)  | task         | Clean up proposal header and §2 issue links                                                                                              | Standalone    | sopper75        | Sprint 1 |
-| [[task:#23]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/23)  | task         | Update course files to CPSC 490 c155339                                                                                                  | Standalone    | sopper75        | Sprint 1 |
-| [[task:#26]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/26)  | task         | Revise §0–§1 from HW#4 feedback                                                                                                          | Standalone    | sopper75        | Sprint 1 |
-| [[task:#27]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/27)  | task         | Write §1.1 Related Work (comparative table)                                                                                              | Standalone    | Zwach           | Sprint 1 |
-| [[task:#28]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/28)  | task         | Write §1.2 Problem Statements P1..Pn                                                                                                     | Standalone    | Zwach           | Sprint 1 |
-| [[task:#29]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/29)  | task         | Write §2 Goals and Objectives                                                                                                            | Standalone    | 23jdo5          | Sprint 1 |
-| [[task:#34]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/34)  | task         | Add #23 and #26-#29 to §4                                                                                                                | Standalone    | dappurs         | Sprint 1 |
-| [[task:#51]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/51)  | task         | Add Drone Detection (#49) and Evaluation (#50) specifications to proposal §4                                                             | Standalone    | dappurs         | Sprint 2 |
-| [[story:#13]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/13) | user-story   | Objective 1.2: Save CSI measurements to timestamped files and verify their data quality                                                  | Epic #2       | sopper75        | Sprint 3 |
-| [[story:#14]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/14) | user-story   | Objective 2.1: Collect labeled CSI datasets for drone activity, empty background, human movement, and interference conditions            | Epic #3       | Badtzi          | Sprint 3 |
-| [[story:#15]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/15) | user-story   | Objective 2.2: Train and evaluate a classifier that distinguishes drone presence from non-drone conditions                               | Epic #3       | 23jdo5          | Sprint 3 |
-| [[story:#7]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/7)   | user-story   | Objective 2.3: Implement and evaluate estimates of drone position and movement in a controlled test area                                 | Epic #3       | dappurs         | Sprint 3 |
-| [[task:#86]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/86)  | task         | Write the hardware and software setup in proposal §4 (merged in [PR #87](https://github.com/sopper75/CPSC490-G19-TitanSecurity/pull/87)) | Standalone    | 23jdo5          | Sprint 3 |
-| [[task:#88]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/88)  | task         | Write the classifier training and evaluation plan (merged in [PR #89](https://github.com/sopper75/CPSC490-G19-TitanSecurity/pull/89))    | Objective 2.2 | 23jdo5          | Sprint 3 |
-| [[pr:#90]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/pull/90)      | pull request | Add evaluation report for Objective 3.1                                                                                                  | Objective 3.1 | Badtzi          | Sprint 3 |
-| [[task:#91]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/91)  | task         | Add Sprint 3 and 4 work items under Planned Activities                                                                                   | Standalone    | sopper75        | Sprint 3 |
-| [[story:#6]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/6)   | user-story   | Objective 3.1: Measure drone-detection accuracy, missed detections, and false detections on held-out test recordings                     | Epic #4       | dappurs         | Sprint 4 |
-| [[story:#16]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/16) | user-story   | Objective 3.2: Measure drone-detection performance at multiple distances to determine the effective detection range                      | Epic #4       | Zachary-Headley | Sprint 4 |
-| [[story:#17]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/17) | user-story   | Objective 3.3: Compare prototype cost, portability, and setup effort with selected conventional radar systems using documented evidence  | Epic #4       | 23jdo5          | Sprint 4 |
+During CPSC 490, our activities primarily focused on establishing technical feasibility, developing system requirements, designing the proposed architecture, conducting preliminary experiments, and preparing the project proposal. Full system implementation and quantitative performance evaluation will continue during CPSC 491.
+
+#### 4.6.1 Proposal development and project organization
+
+Our initial activities established the project scope, identified relevant research, defined the problems addressed by the proposed system, and developed measurable goals and objectives.
+
+These activities provided the foundation for subsequent technical decisions and ensured that our proposed implementation remained aligned with the project sponsor's expectations.
+
+| Issue | Activity |
+|---|---|
+| [[task:#11]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/11) | Update proposal sections 0–2 |
+| [[task:#20]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/20) | Correct proposal header and objective references |
+| [[task:#23]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/23) | Update repository course files |
+| [[task:#26]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/26) | Revise the abstract and introduction |
+| [[task:#27]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/27) | Develop the related-work comparison |
+| [[task:#28]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/28) | Define project problem statements |
+| [[task:#29]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/29) | Develop project goals and objectives |
+| [[task:#34]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/34) | Establish proposal work-item traceability |
+| [[task:#53]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/53) | Resolve team leadership designation |
+| [[task:#71]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/71) | Document Objective 4.3 |
+| [[task:#75]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/75) | Document Objective 4.4 |
+| [[task:#108]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/108) | Expand and revise proposal sections 0–1 |
+| [[task:#116]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/116) | Incorporate additional project objectives |
+
+#### 4.6.2 Technical specifications and system design
+
+Following the establishment of our project objectives, we developed specifications describing the intended behavior of the sensing, detection, and evaluation subsystems.
+
+The specifications establish functional requirements, non-functional requirements, acceptance criteria, and technical limitations. Supporting design documents describe the relationships between hardware components, software modules, recording procedures, and downstream analytical processes.
+
+| Issue | Activity |
+|---|---|
+| [[task:#45]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/45) | Develop the Wi-Fi CSI sensing specification |
+| [[task:#47]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/47) | Create CSI data flow diagrams |
+| [[task:#49]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/49) | Develop the drone detection specification |
+| [[task:#50]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/50) | Develop the evaluation specification |
+| [[task:#51]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/51) | Incorporate specifications into the proposal |
+| [[task:#65]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/65) | Develop architecture, context, and sequence diagrams |
+| [[task:#84]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/84) | Document the capture architecture decision |
+| [[task:#93]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/93) | Update Section 4 specifications and diagrams |
+| [[task:#110]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/110) | Expand the system design narrative |
+
+These activities establish the technical requirements against which future implementation decisions will be evaluated. The specifications and design documents will remain reference materials throughout CPSC 491 and may be revised when experimental evidence identifies necessary changes.
+
+#### 4.6.3 Experimental environment and prototype development
+
+The prototype development activities investigate whether the selected hardware and software architecture can acquire and process Wi-Fi CSI measurements.
+
+Our preliminary implementation focuses on wireless communication, measurement acquisition, recording, signal visualization, and offline analysis. These capabilities provide a foundation for subsequent classification and spatial estimation experiments.
+
+| Issue | Activity |
+|---|---|
+| [[task:#39]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/39) | Verify and configure CSI capture equipment |
+| [[task:#79]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/79) | Verify serial recording and replay integrity |
+| [[task:#86]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/86) | Document hardware and software configuration |
+| [[task:#98]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/98) | Document the experimental environment |
+| [[task:#99]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/99) | Describe operating and testing environments |
+| [[task:#101]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/101) | Implement preliminary CSI processing and event analysis |
+| [[task:#106]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/106) | Revise environment and data flow documentation |
+| [[task:#115]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/115) | Expand the environment and data flow narrative |
+| [[task:#125]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/125) | Document prototype implementation and CSI processing |
+
+The prototype is intended to reduce uncertainty surrounding measurement acquisition and signal processing before committing to a complete detection architecture. Observations from these preliminary experiments will inform hardware placement, recording procedures, feature selection, and future implementation decisions.
+
+#### 4.6.4 Dataset preparation and detection methodology
+
+The detection-related activities establish the procedures necessary to develop a classifier and investigate position and movement estimation.
+
+These activities include defining recording labels, documenting experimental sessions, separating training and evaluation data, establishing reference measurements, and selecting appropriate analytical methods.
+
+| Issue | Activity |
+|---|---|
+| [[task:#78]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/78) | Define the reference-position annotation sheet |
+| [[task:#80]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/80) | Create a session manifest for labeled trials |
+| [[task:#81]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/81) | Audit the recording-level evaluation split |
+| [[task:#88]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/88) | Develop the classifier training and evaluation plan |
+
+The completed detection system will require representative recordings collected under controlled conditions. During CPSC 491, we will use the established methodology to collect additional measurements, develop suitable features, train candidate classifiers, and evaluate their ability to distinguish drone activity from other environmental disturbances.
+
+#### 4.6.5 Evaluation and comparative analysis
+
+Our evaluation activities establish the methodology for determining whether the proposed system satisfies its technical objectives.
+
+We will investigate classification performance, effective detection range, spatial estimation accuracy, equipment cost, portability, and setup effort. Evaluation procedures must distinguish preliminary observations from quantitative results obtained through controlled testing.
+
+| Issue | Activity |
+|---|---|
+| [[task:#77]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/77) | Establish error reporting by held-out recording |
+| [[task:#82]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/82) | Document distance and trial coverage |
+| [[task:#83]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/83) | Develop the radar comparison evidence table |
+| [[pr:#90]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/pull/90) | Incorporate evaluation documentation for Objective 3.1 |
+
+The evaluation documentation establishes how performance will be measured during the implementation phase. Completion of an evaluation plan or reporting template does not independently establish that the corresponding performance objective has been achieved.
+
+#### 4.6.6 Repository maintenance and proposal integration
+
+Throughout CPSC 490, we maintained the repository and integrated contributions from individual team members into the shared proposal.
+
+Repository maintenance supports reproducibility, documentation consistency, contribution traceability, and the preparation of submission-ready artifacts.
+
+| Issue | Activity |
+|---|---|
+| [[task:#37]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/37) | Update repository README information |
+| [[task:#38]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/38) | Correct repository README revisions |
+| [[task:#43]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/43) | Integrate updated team information into the release branch |
+| [[task:#91]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/91) | Incorporate Sprint 3 and Sprint 4 work items |
+| [[task:#109]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/109) | Revise the AI usage section |
+| [[task:#119]](https://github.com/sopper75/CPSC490-G19-TitanSecurity/issues/119) | Replace outdated outcome and timeline templates |
+
+#### 4.6.7 Development dependencies
+
+The planned technical activities follow a dependency structure in which subsequent stages rely on evidence and artifacts produced by earlier stages.
+
+| Development stage | Required foundation | Expected result |
+|---|---|---|
+| Requirements and design | Project scope and research | Technical specifications and architecture |
+| Measurement acquisition | Compatible hardware and firmware | Recorded CSI measurements |
+| Data preparation | Recorded measurements | Validated and labeled datasets |
+| Detection development | Prepared datasets | Drone classification predictions |
+| Spatial estimation | Multiple sensing observations and reference measurements | Position and movement estimates |
+| System evaluation | Implemented detection and estimation components | Quantitative performance results |
+| Final integration | Evaluated components | Documented experimental system |
+
+During CPSC 490, we concentrated on requirements, architecture, measurement acquisition, preliminary analysis, and experimental planning. The remaining implementation activities will build upon these foundations during CPSC 491.
+
+GitHub issues and associated pull requests provide traceability between these activities and their supporting artifacts. The acceptance criteria established in Section 2 and the technical specifications remain the basis for determining whether individual project objectives have been satisfied.
 
 ### 4.7 Remaining work
 
-Sprint 3 builds the data and modeling foundation. We plan to finish the recording process so that CSI measurements are saved to timestamped files and checked for missing or malformed records (Objective 1.2), then use it to collect labeled datasets for drone activity, empty background, human movement, and interference conditions (Objective 2.1). We will train a classifier that separates drone presence from non-drone conditions and evaluate it on recordings held out from training (Objective 2.2). We will implement position and movement estimates and compare them against recorded reference positions in a controlled test area (Objective 2.3). We have merged the hardware and software setup description, the classifier training and evaluation plan, and an evaluation report for Objective 3.1. The Drone Detection and Evaluation specification text for §4 carries over from Sprint 2.
+During CPSC 490, we established the project requirements, developed the proposed system architecture, configured experimental hardware, and investigated preliminary CSI acquisition and signal processing methods. These activities provide the foundation for continued development during CPSC 491.
 
-Sprint 4 turns the Sprint 3 results into our evaluation. We plan to measure detection accuracy, missed detections, and false detections on held-out recordings, reporting results separately for each tested condition (Objective 3.1). We will then repeat detection at multiple distances against a success criterion we define beforehand, to find the farthest tested distance that meets it (Objective 3.2). Finally, we will compare the prototype's cost, portability, and setup effort with published information for the selected conventional radar systems, noting unavailable data and differences in testing conditions (Objective 3.3). We will fix performance thresholds, trial counts, and test distances before final evaluation, and our results will describe only the equipment and conditions we actually tested.
- 
+Although the preliminary prototype demonstrates portions of the proposed sensing pipeline, additional implementation and experimental validation are necessary before the system can satisfy its complete technical objectives.
+
+#### 4.7.1 Measurement acquisition and recording
+
+We will refine the existing acquisition architecture to improve recording consistency, measurement quality, synchronization, and experimental reproducibility.
+
+Remaining activities include improving automated recording validation, documenting experimental configurations, investigating receiver placement, and evaluating the compatibility of additional wireless adapters with the proposed sensing architecture.
+
+#### 4.7.2 Dataset development
+
+We will collect labeled CSI recordings representing drone activity, empty background conditions, human movement, and wireless interference.
+
+Each recording session will include relevant experimental metadata, including equipment configuration, environmental conditions, target activity, and recording identifiers. We will establish independent training, validation, and testing groups before classifier evaluation.
+
+#### 4.7.3 Drone detection and classification
+
+We will investigate suitable signal-processing techniques, feature representations, and classification methods using the collected datasets.
+
+Candidate classifiers will be trained and evaluated using independent recordings. Their performance will be assessed through documented detection metrics, including correct detections, missed detections, and false detections.
+
+The final classifier selection will depend on experimental performance, computational requirements, and suitability for integration with the sensing architecture.
+
+#### 4.7.4 Position and movement estimation
+
+We will investigate whether measurements collected across multiple wireless sensing paths provide sufficient information to estimate target position and movement.
+
+Controlled experiments will compare estimated positions and movement against independently recorded reference measurements. The resulting analysis will identify estimation errors, limitations, and environmental conditions that affect performance.
+
+#### 4.7.5 System evaluation
+
+Following implementation of the detection components, we will conduct controlled experiments to evaluate detection performance at multiple distances.
+
+Detection thresholds, trial counts, and experimental conditions will be established before final evaluation. We will also assess equipment cost, portability, and setup effort and compare these characteristics with documented information about selected conventional radar systems.
+
+The evaluation will report measured results and limitations without assuming that the proposed system provides capabilities equivalent to conventional radar.
+
+#### 4.7.6 Integration and final documentation
+
+The final implementation activities will integrate the acquisition, processing, detection, estimation, and visualization components into a documented experimental system.
+
+We will expand automated testing, improve execution instructions, preserve relevant experimental artifacts, and prepare the final project report.
+
+The detailed schedule, estimated work hours, milestones, and assumptions associated with these activities are presented in Section 6.
+
+Completion of CPSC 490 establishes the technical and organizational foundation for these activities. CPSC 491 will focus on implementing the remaining capabilities, evaluating their effectiveness, and documenting the resulting experimental system.
 
 ### 4.8 Prototype Implementation
 
