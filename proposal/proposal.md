@@ -1378,8 +1378,6 @@ During CPSC 491, we intend to expand upon our existing implementation by collect
 
 ## 5. Project Outcomes
 
-## 5. Project Outcomes
-
 When the project is finished, Radar over WiFi will be a documented experimental sensing system that uses Channel State Information from accessible Wi-Fi hardware to investigate small-drone detection under controlled conditions. It is not an operational radar product and is not intended for unsupervised field deployment. The primary audience is our team, our sponsor (RTX-2), and the course review committee. The finished work lets that audience inspect how CSI was collected, how sessions were labeled, how detection and range claims were tested, and where the approach succeeds or fails relative to cost, portability, and setup effort.
 
 Our main deliverables are kept in the project GitHub repository (https://github.com/sopper75/CPSC490-G19-TitanSecurity) unless a file is marked otherwise:
