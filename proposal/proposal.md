@@ -1437,6 +1437,18 @@ In CPSC 491 we will build the system in four phases over a 15-week semester. We 
 - **Team capacity:** We have obligations outside of this project, so we cannot full-time commit every week to it. We will spend a reasonable amount of time.
 - **Scope:** Reasonable performance and identifying of a rough "zone" of a flying object's location within a testing space. Be able to segregate that object from background noise such as stray Wi-Fi signals, or individuals in the environment.
 
+**What CPSC 490 already delivered versus what CPSC 491 must finish.**  
+In Fall 2026 we locked the research question, wrote the specifications and design narrative, ran the November four-receiver indoor trial with a reflector surrogate, and landed a working capture-and-offline-analysis path in the repository. CPSC 491 does not restart that work. Phase 1 finishes recording and validation so every session is reproducible. Phase 2 turns that path into labeled datasets for drone, empty background, human movement, and interference. Phase 3 trains and scores the presence classifier and the position and movement estimates. Phase 4 measures held-out accuracy, effective range, and the literature-based cost and portability comparison, then closes the final report. If Phase 1 slips, labeled collection cannot stay honest; if Phase 2 is thin, model results in Phase 3 are not trustworthy.
+
+**Dependencies between phases.**  
+Phase 2 needs stable session identifiers, timestamps, and quality reports from Phase 1 so whole sessions can stay in either training or evaluation and never both. Phase 3 needs the inventory and train/holdout split from Phase 2 before any classifier is fit. Phase 4 uses only sessions and models held out from training, and it reuses the same equipment list and setup procedure documented in Section 4 so the radar comparison stays tied to what we actually operate. We treat a missed Phase 1 validator as a stop point: we do not collect “final” drone sets on a capture path that still drops clocks or corrupts labels.
+
+**Review cadence and risk buffers.**  
+We plan a short internal checkpoint at the end of each phase (weeks 3, 7, 11, and 15) against the milestone column in the task table. Sponsor check-ins are targeted after Phases 2 and 4, when there is new data or evaluation evidence to show. The hour estimates total 365 against about 450 available member-hours over 15 weeks; the gap is the buffer for flight approval delays, failed outdoor sessions, and re-recording. The largest schedule risks are site and flight permission for Phase 2 and insufficient volume or balance across the four conditions. Mitigations are early contact for site rules, keeping reflector sessions clearly labeled as surrogates only, and freezing metric definitions and test distances before Phase 4 runs so evaluation criteria are not rewritten after results are seen.
+
+**How to read the task table.**  
+Each row maps to a user-story objective from Section 2. The owner is the person accountable for the milestone, not the only person who may help. Estimated hours are planning figures for CPSC 491, not a claim that Fall work is zero. When a phase ends, the milestone should be demonstrable from the repository (scripts, recordings, or a short report) so the next phase does not depend on undocumented local state.
+
 ## 7. AI Usage
 
 Throughout Fall 2026, we used AI tools. We used Claude (Anthropic) for proposal text and for help wording issues and pull requests. We used Claude and ChatGPT for code and scripts.
